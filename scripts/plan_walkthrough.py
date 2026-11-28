@@ -200,7 +200,6 @@ class Gateway:
         env.update({
             "PYTHONPATH": build_pythonpath(),
             "ABSTRACTGATEWAY_DATA_DIR": str(self.data_dir),
-            "ABSTRACTGATEWAY_FLOWS_DIR": str(ROOT / "abstractgateway" / "flows" / "bundles"),
             "ABSTRACTGATEWAY_AUTH_TOKEN": self.token,
             "ABSTRACTGATEWAY_HOST": "127.0.0.1",
             "ABSTRACTGATEWAY_PORT": str(self.port),
@@ -222,7 +221,8 @@ class Gateway:
         log = open(self.log_path, "ab")
         self.proc = subprocess.Popen(
             [sys.executable, "-m", "abstractgateway.cli", "serve",
-             "--host", "127.0.0.1", "--port", str(self.port)],
+             "--host", "127.0.0.1", "--port", str(self.port),
+             "--flows-dir", str(ROOT / "abstractgateway" / "flows" / "bundles")],
             env=self.env(), stdout=log, stderr=log, cwd=str(ROOT),
         )
         deadline = time.time() + timeout_s

@@ -32,8 +32,8 @@ shipped `basic-agent` bundle. In a source checkout, point the gateway at the
 repo's bundled workflows.
 
 - `DATA_DIR`: where gateway stores run state/ledger/artifacts
-- `FLOWS_DIR`: optional custom `.flow` bundle directory; in this repo use
-  `./abstractgateway/flows/bundles`
+- `--flows-dir`: optional custom `.flow` bundle directory, a parameter of
+  `abstractgateway serve`; in this repo use `./abstractgateway/flows/bundles`
 
 Example:
 
@@ -47,8 +47,6 @@ mkdir -p ./runtime/gateway
 # User auth and the http://localhost:* / http://127.0.0.1:* browser origins are on by default.
 export ABSTRACTGATEWAY_DATA_DIR="$PWD/runtime/gateway"
 
-# Source checkout only. Packaged installs can omit this and use the shipped bundle path.
-export ABSTRACTGATEWAY_FLOWS_DIR="$PWD/abstractgateway/flows/bundles"
 ```
 
 When the gateway starts, it creates `default/admin` if needed and writes the
@@ -74,6 +72,8 @@ Capability routes are the durable default surface for local setups.
 
 ```bash
 abstractgateway serve --host 127.0.0.1 --port 8080
+# Source checkout: add --flows-dir "$PWD/abstractgateway/flows/bundles" (packaged installs
+# can omit it and use the shipped bundles). The folder is remembered for later starts.
 ```
 
 Smoke check:
@@ -113,7 +113,7 @@ In each UI:
 
 1. In Flow Editor, create a workflow implementing `abstractcode.agent.v1`.
 2. Export as a `.flow` bundle.
-3. Put the `.flow` file into `FLOWS_DIR` (or configure the editor to publish to the gateway).
+3. Put the `.flow` file into the gateway's workflow folder (or configure the editor to publish to the gateway).
 4. In Observer or Code Web, pick the workflow and start a run.
 5. Watch the ledger stream in Observer.
 
@@ -123,5 +123,5 @@ See [Specialized agent as a portable `.flow`](specialized-agent-flow.md).
 
 - CORS errors in browser: open the app through the gateway (`/apps/<app>/`), or allow your UI origin with `abstractgateway network set --allowed-origins <origin>`.
 - "Unauthorized": ensure the browser UI is signed in with a Gateway user and that user's token, not the legacy `ABSTRACTGATEWAY_AUTH_TOKEN`.
-- Bundles not showing up: verify `ABSTRACTGATEWAY_FLOWS_DIR` contains the shipped `basic-agent` bundle and any custom `.flow`
+- Bundles not showing up: verify the gateway's workflow folder (`--flows-dir`) contains the shipped `basic-agent` bundle and any custom `.flow`
   files, then reload bundles from the UI (or restart the gateway).

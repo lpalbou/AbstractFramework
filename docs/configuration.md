@@ -77,8 +77,8 @@ purge the retained runtime directory before releasing the runtime id for reuse.
 
 The gateway serves its shipped workflow bundles (`basic-agent`, `coding-agent`, `deep-research`,
 `co-scientist`, and more). To serve your own bundle registry instead, start it with
-`ABSTRACTGATEWAY_FLOWS_DIR` pointing at your bundle folder, or publish bundles through the
-gateway API from AbstractFlow.
+`abstractgateway serve --flows-dir <your bundle folder>`, or publish bundles through the
+gateway API from AbstractFlow. The gateway remembers the workflow folder it serves (in its data folder), so later starts keep it without the parameter.
 
 ### Start
 

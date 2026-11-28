@@ -51,8 +51,8 @@ This is a practical checklist to verify access control + approvals end-to-end.
 1. Configure the bridge (Bot API):
 
 ```bash
-# Gateway: optional custom bundle directory (incl. the shipped `basic-agent`).
-export ABSTRACTGATEWAY_FLOWS_DIR="/path/to/bundles"
+# Gateway: an optional custom bundle directory (incl. the shipped `basic-agent`) is the
+# `--flows-dir /path/to/bundles` parameter of `abstractgateway serve`.
 
 export ABSTRACT_TELEGRAM_BRIDGE=1
 export ABSTRACT_TELEGRAM_BOT_TOKEN="..."               # from @BotFather
@@ -121,7 +121,7 @@ The Telegram tools (`send_telegram_message` and the others) are built into Abstr
 Set env vars on the gateway host:
 
 ```bash
-export ABSTRACTGATEWAY_FLOWS_DIR="/path/to/bundles"  # directory containing *.flow bundles
+# A custom directory of *.flow bundles: `abstractgateway serve --flows-dir /path/to/bundles`.
 
 export ABSTRACT_TELEGRAM_BRIDGE=1
 
@@ -174,7 +174,7 @@ export LMSTUDIO_BASE_URL="http://127.0.0.1:1234/v1"
 3. Ensure the gateway can see the shipped bundle (a directory containing `*.flow`):
 
 ```bash
-export ABSTRACTGATEWAY_FLOWS_DIR="/path/to/bundles"  # e.g. ./abstractgateway/flows/bundles in this repo
+abstractgateway serve --flows-dir /path/to/bundles  # e.g. ./abstractgateway/flows/bundles in this repo
 ```
 
 4. Send a Telegram message to the bot and verify:

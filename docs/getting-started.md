@@ -237,8 +237,8 @@ folder with `serve --data-dir <folder>`. Browser apps on `http://localhost:*` an
 `abstractgateway network set --allowed-origins https://ui.example.com`.
 
 The gateway serves its shipped workflows (basic-agent, coding-agent, deep-research, co-scientist,
-and more). To serve your own bundle registry instead, start it with `ABSTRACTGATEWAY_FLOWS_DIR`
-pointing at your bundle folder.
+and more). To serve your own bundle registry instead, start it with
+`abstractgateway serve --flows-dir <your bundle folder>`. The gateway remembers the workflow folder it serves (in its data folder), so later starts keep it without the parameter.
 
 ### 3. Start the gateway
 
@@ -365,8 +365,9 @@ mkdir -p "$PWD/bundles"
 cp my-agent.flow "$PWD/bundles/"
 ```
 
-Start or restart Gateway with `ABSTRACTGATEWAY_FLOWS_DIR="$PWD/bundles"` when
-you want that directory to be the active custom bundle registry. You can also
+Start or restart Gateway with `abstractgateway serve --flows-dir "$PWD/bundles"`
+when you want that directory to be the active custom bundle registry (it is
+remembered for later starts). You can also
 publish bundles through the Gateway API from AbstractFlow.
 
 ### 4. Run from any client

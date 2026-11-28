@@ -31,7 +31,8 @@ But we also need to avoid:
      - `ABSTRACTGATEWAY_STORE_BACKEND`
    - Tests should provide safe temporary defaults for:
      - `ABSTRACTGATEWAY_DATA_DIR`
-     - `ABSTRACTGATEWAY_FLOWS_DIR`
+     - the gateway's workflow folder (`serve --flows-dir`, or `abstractgateway.workflow_folder.chosen`
+       in process; the `ABSTRACTGATEWAY_FLOWS_DIR` variable is no longer read, 2026-11-28)
 
 ## Consequences
 
