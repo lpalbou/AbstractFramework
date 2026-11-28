@@ -116,7 +116,7 @@ Deploy a bundle to a gateway and any gateway-backed client can discover and run 
 2. Open the Flow Editor from the gateway console's **Apps** page (or `npx @abstractframework/flow --gateway-url <url>`).
 3. Build a workflow: LLM steps, tool steps, agent nodes, branching, loops, subflows.
 4. Export to `.flow`.
-5. Copy into `ABSTRACTGATEWAY_FLOWS_DIR` to deploy.
+5. Publish it from the Flow Editor, or copy it into the gateway's workflow folder (`abstractgateway serve --flows-dir <folder>`) and reload the bundles or restart.
 
 To make it reusable across clients, implement an **interface contract** (for example `abstractcode.agent.v1`).
 

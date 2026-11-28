@@ -165,7 +165,7 @@ abstractgateway network set --allowed-origins https://ui.example.com
 ```
 
 To serve your own workflow bundles instead of the shipped ones, start the gateway with
-`ABSTRACTGATEWAY_FLOWS_DIR` pointing at your bundle folder.
+`abstractgateway serve --flows-dir <your bundle folder>`. The gateway remembers the workflow folder it serves (in its data folder), so later starts keep it without the parameter.
 
 Out of the box this serves a ready set of workflows — a verify-gated coding
 agent, `deep-research`, and `co-scientist` among them. See
@@ -234,7 +234,7 @@ AbstractFlow lets you author complex agentic orchestration as portable `.flow` b
 
 1. Open the Flow Editor (the console's **Apps** page, or `npx @abstractframework/flow --gateway-url <url>`)
 2. Build a workflow: LLM steps, tool steps, branching, loops, subflows
-3. Export a `.flow` bundle into your own bundle directory and point `ABSTRACTGATEWAY_FLOWS_DIR` at it (or publish it through the Gateway API)
+3. Export a `.flow` bundle into your own bundle directory and start the gateway with `--flows-dir <that directory>` (or publish it through the Gateway API)
 4. Run it from any gateway-backed client (Observer, AbstractAssistant, Code Web UI, your app)
 
 **AbstractAgent** provides ready-made agent patterns (ReAct, CodeAct, MemAct) that can be used inside flows or standalone. The workflows Gateway ships with are authored the same way — their editable sources are documented in [shipped workflow sources](https://github.com/lpalbou/AbstractFlow/blob/main/docs/shipped-workflow-sources.md).
@@ -545,8 +545,9 @@ Notes for LLMs working in this repo:
   manual install: `basic-agent` (default chat agent), `coding-agent` (a
   verify-gated coder, `coder` entrypoint), `deep-research`, `co-scientist`,
   `docs-qa`, `abstractassistant-orchestrator`, and the `react-agent` /
-  `codeact-agent` / `memact-agent` native loops. Setting
-  `ABSTRACTGATEWAY_FLOWS_DIR` replaces that registry with a custom one.
+  `codeact-agent` / `memact-agent` native loops. Starting
+  it with `abstractgateway serve --flows-dir <folder>` replaces that registry with a custom one
+  (remembered for later starts).
 - Agent sessions (every client: AbstractCode terminal + web, AbstractAssistant, your app):
   the gateway resolves `flow_id: "@default"` + `interface` to its
   `agents.default_workflow.<interface>` at every run start (built-in: shipped
@@ -2355,8 +2356,8 @@ folder with `serve --data-dir <folder>`. Browser apps on `http://localhost:*` an
 `abstractgateway network set --allowed-origins https://ui.example.com`.
 
 The gateway serves its shipped workflows (basic-agent, coding-agent, deep-research, co-scientist,
-and more). To serve your own bundle registry instead, start it with `ABSTRACTGATEWAY_FLOWS_DIR`
-pointing at your bundle folder.
+and more). To serve your own bundle registry instead, start it with
+`abstractgateway serve --flows-dir <your bundle folder>`. The gateway remembers the workflow folder it serves (in its data folder), so later starts keep it without the parameter.
 
 ### 3. Start the gateway
 
@@ -2483,8 +2484,9 @@ mkdir -p "$PWD/bundles"
 cp my-agent.flow "$PWD/bundles/"
 ```
 
-Start or restart Gateway with `ABSTRACTGATEWAY_FLOWS_DIR="$PWD/bundles"` when
-you want that directory to be the active custom bundle registry. You can also
+Start or restart Gateway with `abstractgateway serve --flows-dir "$PWD/bundles"`
+when you want that directory to be the active custom bundle registry (it is
+remembered for later starts). You can also
 publish bundles through the Gateway API from AbstractFlow.
 
 ### 4. Run from any client
@@ -3940,7 +3942,7 @@ outcome; whatever reaches a person is an explicit node such as Notify me
 
 ### 2) Deploy the bundle
 
-Copy bundles to `ABSTRACTGATEWAY_FLOWS_DIR`. The gateway discovers them automatically.
+Copy bundles into the gateway's workflow folder (the one it was started with, `abstractgateway serve --flows-dir <folder>`, and remembers for later starts), then reload the bundles (`POST /api/gateway/bundles/reload`) or restart the gateway.
 
 For hosted or multi-user gateways, admins can also promote immutable bundle
 versions into the Gateway workflow catalog. The catalog owns shared/default
@@ -6033,8 +6035,8 @@ purge the retained runtime directory before releasing the runtime id for reuse.
 
 The gateway serves its shipped workflow bundles (`basic-agent`, `coding-agent`, `deep-research`,
 `co-scientist`, and more). To serve your own bundle registry instead, start it with
-`ABSTRACTGATEWAY_FLOWS_DIR` pointing at your bundle folder, or publish bundles through the
-gateway API from AbstractFlow.
+`abstractgateway serve --flows-dir <your bundle folder>`, or publish bundles through the
+gateway API from AbstractFlow. The gateway remembers the workflow folder it serves (in its data folder), so later starts keep it without the parameter.
 
 ### Start
 
@@ -6989,7 +6991,7 @@ Deploy a bundle to a gateway and any gateway-backed client can discover and run 
 2. Open the Flow Editor from the gateway console's **Apps** page (or `npx @abstractframework/flow --gateway-url <url>`).
 3. Build a workflow: LLM steps, tool steps, agent nodes, branching, loops, subflows.
 4. Export to `.flow`.
-5. Copy into `ABSTRACTGATEWAY_FLOWS_DIR` to deploy.
+5. Publish it from the Flow Editor, or copy it into the gateway's workflow folder (`abstractgateway serve --flows-dir <folder>`) and reload the bundles or restart.
 
 To make it reusable across clients, implement an **interface contract** (for example `abstractcode.agent.v1`).
 
@@ -9203,10 +9205,11 @@ WorkflowBundles (`.flow`) are the portable distribution unit for VisualFlow work
 
 ## Where bundles live (gateway-first)
 
-On a gateway host, configure a bundles directory:
+On a gateway host, name a bundles directory when you start the gateway (it is
+remembered for later starts):
 
 ```bash
-export ABSTRACTGATEWAY_FLOWS_DIR="/path/to/workflows"   # contains *.flow
+abstractgateway serve --flows-dir /path/to/workflows   # contains *.flow
 ```
 
 The gateway discovers and serves bundles to thin clients via discovery endpoints.
@@ -9309,8 +9312,8 @@ This is a practical checklist to verify access control + approvals end-to-end.
 1. Configure the bridge (Bot API):
 
 ```bash
-# Gateway: optional custom bundle directory (incl. the shipped `basic-agent`).
-export ABSTRACTGATEWAY_FLOWS_DIR="/path/to/bundles"
+# Gateway: an optional custom bundle directory (incl. the shipped `basic-agent`) is the
+# `--flows-dir /path/to/bundles` parameter of `abstractgateway serve`.
 
 export ABSTRACT_TELEGRAM_BRIDGE=1
 export ABSTRACT_TELEGRAM_BOT_TOKEN="..."               # from @BotFather
@@ -9379,7 +9382,7 @@ The Telegram tools (`send_telegram_message` and the others) are built into Abstr
 Set env vars on the gateway host:
 
 ```bash
-export ABSTRACTGATEWAY_FLOWS_DIR="/path/to/bundles"  # directory containing *.flow bundles
+# A custom directory of *.flow bundles: `abstractgateway serve --flows-dir /path/to/bundles`.
 
 export ABSTRACT_TELEGRAM_BRIDGE=1
 
@@ -9432,7 +9435,7 @@ export LMSTUDIO_BASE_URL="http://127.0.0.1:1234/v1"
 3. Ensure the gateway can see the shipped bundle (a directory containing `*.flow`):
 
 ```bash
-export ABSTRACTGATEWAY_FLOWS_DIR="/path/to/bundles"  # e.g. ./abstractgateway/flows/bundles in this repo
+abstractgateway serve --flows-dir /path/to/bundles  # e.g. ./abstractgateway/flows/bundles in this repo
 ```
 
 4. Send a Telegram message to the bot and verify:
@@ -9662,8 +9665,8 @@ shipped `basic-agent` bundle. In a source checkout, point the gateway at the
 repo's bundled workflows.
 
 - `DATA_DIR`: where gateway stores run state/ledger/artifacts
-- `FLOWS_DIR`: optional custom `.flow` bundle directory; in this repo use
-  `./abstractgateway/flows/bundles`
+- `--flows-dir`: optional custom `.flow` bundle directory, a parameter of
+  `abstractgateway serve`; in this repo use `./abstractgateway/flows/bundles`
 
 Example:
 
@@ -9677,8 +9680,6 @@ mkdir -p ./runtime/gateway
 # User auth and the http://localhost:* / http://127.0.0.1:* browser origins are on by default.
 export ABSTRACTGATEWAY_DATA_DIR="$PWD/runtime/gateway"
 
-# Source checkout only. Packaged installs can omit this and use the shipped bundle path.
-export ABSTRACTGATEWAY_FLOWS_DIR="$PWD/abstractgateway/flows/bundles"
 ```
 
 When the gateway starts, it creates `default/admin` if needed and writes the
@@ -9704,6 +9705,8 @@ Capability routes are the durable default surface for local setups.
 
 ```bash
 abstractgateway serve --host 127.0.0.1 --port 8080
+# Source checkout: add --flows-dir "$PWD/abstractgateway/flows/bundles" (packaged installs
+# can omit it and use the shipped bundles). The folder is remembered for later starts.
 ```
 
 Smoke check:
@@ -9743,7 +9746,7 @@ In each UI:
 
 1. In Flow Editor, create a workflow implementing `abstractcode.agent.v1`.
 2. Export as a `.flow` bundle.
-3. Put the `.flow` file into `FLOWS_DIR` (or configure the editor to publish to the gateway).
+3. Put the `.flow` file into the gateway's workflow folder (or configure the editor to publish to the gateway).
 4. In Observer or Code Web, pick the workflow and start a run.
 5. Watch the ledger stream in Observer.
 
@@ -9753,7 +9756,7 @@ See [Specialized agent as a portable `.flow`](specialized-agent-flow.md).
 
 - CORS errors in browser: open the app through the gateway (`/apps/<app>/`), or allow your UI origin with `abstractgateway network set --allowed-origins <origin>`.
 - "Unauthorized": ensure the browser UI is signed in with a Gateway user and that user's token, not the legacy `ABSTRACTGATEWAY_AUTH_TOKEN`.
-- Bundles not showing up: verify `ABSTRACTGATEWAY_FLOWS_DIR` contains the shipped `basic-agent` bundle and any custom `.flow`
+- Bundles not showing up: verify the gateway's workflow folder (`--flows-dir`) contains the shipped `basic-agent` bundle and any custom `.flow`
   files, then reload bundles from the UI (or restart the gateway).
 
 --- docs/scenarios/specialized-agent-flow.md ---
@@ -9814,7 +9817,7 @@ abstractcode --workflow my-agent
 
 ## Step 4: Deploy to a gateway
 
-Copy the `.flow` bundle into `ABSTRACTGATEWAY_FLOWS_DIR`.
+Copy the `.flow` bundle into the gateway's workflow folder (`abstractgateway serve --flows-dir <folder>`), or publish it from the Flow Editor.
 
 Then it will appear in:
 - Observer workflow picker
@@ -9859,18 +9862,17 @@ In the editor, export a `.flow` file (the bundle includes the root flow plus ref
 On the gateway host, configure:
 
 ```bash
-export ABSTRACTGATEWAY_FLOWS_DIR="/path/to/workflows"   # directory containing *.flow
 export ABSTRACTGATEWAY_DATA_DIR="/path/to/gateway-data" # durable stores (run, ledger, artifacts)
 ```
 
-Copy your bundle into `ABSTRACTGATEWAY_FLOWS_DIR`, for example:
+Copy your bundle into your workflow folder (`/path/to/workflows`), for example:
 
 - `my-bundle@0.1.0.flow`
 
 Start/restart the gateway (bundle mode is the default):
 
 ```bash
-abstractgateway serve --host 127.0.0.1 --port 8080
+abstractgateway serve --host 127.0.0.1 --port 8080 --flows-dir /path/to/workflows
 ```
 
 ## Step 4: Discover and run from clients
@@ -9930,8 +9932,8 @@ The Telegram tools (`send_telegram_message` and the others) are built into Abstr
 You need a normal gateway configuration plus Telegram bridge settings. At minimum:
 
 ```bash
-# Bundles (*.flow). Include the shipped `basic-agent` bundle (and any custom bundles).
-export ABSTRACTGATEWAY_FLOWS_DIR="/path/to/bundles"
+# Bundles (*.flow): the `--flows-dir` parameter below. Include the shipped `basic-agent`
+# bundle (and any custom bundles).
 export ABSTRACTGATEWAY_DATA_DIR="$PWD/runtime/gateway"
 
 # Tool execution + approvals:
@@ -9965,7 +9967,7 @@ export ABSTRACT_TELEGRAM_ALLOWED_USERS="123456789"
 Then start the gateway:
 
 ```bash
-abstractgateway serve --host 127.0.0.1 --port 8080
+abstractgateway serve --host 127.0.0.1 --port 8080 --flows-dir /path/to/bundles
 ```
 
 Notes:

@@ -28,18 +28,17 @@ In the editor, export a `.flow` file (the bundle includes the root flow plus ref
 On the gateway host, configure:
 
 ```bash
-export ABSTRACTGATEWAY_FLOWS_DIR="/path/to/workflows"   # directory containing *.flow
 export ABSTRACTGATEWAY_DATA_DIR="/path/to/gateway-data" # durable stores (run, ledger, artifacts)
 ```
 
-Copy your bundle into `ABSTRACTGATEWAY_FLOWS_DIR`, for example:
+Copy your bundle into your workflow folder (`/path/to/workflows`), for example:
 
 - `my-bundle@0.1.0.flow`
 
 Start/restart the gateway (bundle mode is the default):
 
 ```bash
-abstractgateway serve --host 127.0.0.1 --port 8080
+abstractgateway serve --host 127.0.0.1 --port 8080 --flows-dir /path/to/workflows
 ```
 
 ## Step 4: Discover and run from clients

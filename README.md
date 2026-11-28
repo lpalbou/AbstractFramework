@@ -161,7 +161,7 @@ abstractgateway network set --allowed-origins https://ui.example.com
 ```
 
 To serve your own workflow bundles instead of the shipped ones, start the gateway with
-`ABSTRACTGATEWAY_FLOWS_DIR` pointing at your bundle folder.
+`abstractgateway serve --flows-dir <your bundle folder>`. The gateway remembers the workflow folder it serves (in its data folder), so later starts keep it without the parameter.
 
 Out of the box this serves a ready set of workflows — a verify-gated coding
 agent, `deep-research`, and `co-scientist` among them. See
@@ -230,7 +230,7 @@ AbstractFlow lets you author complex agentic orchestration as portable `.flow` b
 
 1. Open the Flow Editor (the console's **Apps** page, or `npx @abstractframework/flow --gateway-url <url>`)
 2. Build a workflow: LLM steps, tool steps, branching, loops, subflows
-3. Export a `.flow` bundle into your own bundle directory and point `ABSTRACTGATEWAY_FLOWS_DIR` at it (or publish it through the Gateway API)
+3. Export a `.flow` bundle into your own bundle directory and start the gateway with `--flows-dir <that directory>` (or publish it through the Gateway API)
 4. Run it from any gateway-backed client (Observer, AbstractAssistant, Code Web UI, your app)
 
 **AbstractAgent** provides ready-made agent patterns (ReAct, CodeAct, MemAct) that can be used inside flows or standalone. The workflows Gateway ships with are authored the same way — their editable sources are documented in [shipped workflow sources](https://github.com/lpalbou/AbstractFlow/blob/main/docs/shipped-workflow-sources.md).

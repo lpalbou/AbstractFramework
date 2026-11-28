@@ -487,7 +487,7 @@ outcome; whatever reaches a person is an explicit node such as Notify me
 
 ### 2) Deploy the bundle
 
-Copy bundles to `ABSTRACTGATEWAY_FLOWS_DIR`. The gateway discovers them automatically.
+Copy bundles into the gateway's workflow folder (the one it was started with, `abstractgateway serve --flows-dir <folder>`, and remembers for later starts), then reload the bundles (`POST /api/gateway/bundles/reload`) or restart the gateway.
 
 For hosted or multi-user gateways, admins can also promote immutable bundle
 versions into the Gateway workflow catalog. The catalog owns shared/default

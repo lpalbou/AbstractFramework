@@ -82,8 +82,9 @@ Notes for LLMs working in this repo:
   manual install: `basic-agent` (default chat agent), `coding-agent` (a
   verify-gated coder, `coder` entrypoint), `deep-research`, `co-scientist`,
   `docs-qa`, `abstractassistant-orchestrator`, and the `react-agent` /
-  `codeact-agent` / `memact-agent` native loops. Setting
-  `ABSTRACTGATEWAY_FLOWS_DIR` replaces that registry with a custom one.
+  `codeact-agent` / `memact-agent` native loops. Starting
+  it with `abstractgateway serve --flows-dir <folder>` replaces that registry with a custom one
+  (remembered for later starts).
 - Agent sessions (every client: AbstractCode terminal + web, AbstractAssistant, your app):
   the gateway resolves `flow_id: "@default"` + `interface` to its
   `agents.default_workflow.<interface>` at every run start (built-in: shipped
