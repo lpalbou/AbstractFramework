@@ -50,8 +50,8 @@ The commands it puts on PATH (in `~/.local/bin`; open a new terminal), each list
   `--gateway-url` and `--token`.
 - `abstractcode`: AbstractCode's terminal client. Sign it in once with
   `abstractcode login --token <admin token>` (the summary prints this line with your token), then
-  run `abstractcode`; or, on the gateway's computer, `abstractgateway apps tui-command code` opens
-  it signed in without a token.
+  run `abstractcode`. On the gateway's computer, with AbstractGateway 0.25.0 and the matching
+  AbstractCode, run `abstractcode`: it signs in by itself.
 - AbstractCore's commands: `abstractcore` (also `abstractcore-config`: setup wizard, models,
   engines, `serve`), `abstractcore-chat` (a chat in the terminal), `abstractcore-endpoint` (a
   single-model `/v1` server), and its apps `summarizer` (summarize a document), `extractor`
@@ -391,8 +391,8 @@ the gateway default then runs at its next turn. See [Agent sessions](agent-sessi
 A coding client for durable agentic sessions on the gateway you started above. The installer
 already built the Rust terminal client, `abstractcode`; sign it in once with
 `abstractcode login --token <admin token>` (the installer summary prints the line with your token),
-or open it signed in on the gateway's computer with `abstractgateway apps tui-command code` (see
-[Commands you get](install.md#commands-you-get)). Otherwise install it from crates.io (or download a prebuilt binary from the
+or, on the gateway's computer, run `abstractcode` (with AbstractGateway 0.25.0 and the matching
+AbstractCode it signs in by itself; see [Commands you get](install.md#commands-you-get)). Otherwise install it from crates.io (or download a prebuilt binary from the
 [AbstractCode GitHub release](https://github.com/lpalbou/AbstractCode/releases)), or run the
 browser client (the gateway console's **Apps** page opens it at `/apps/code/`, or run it with
 `npx`):

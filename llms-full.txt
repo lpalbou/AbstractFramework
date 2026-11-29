@@ -610,7 +610,7 @@ Notes for LLMs working in this repo:
 
 - [README.md](README.md): Ecosystem overview and install paths.
 - [docs/README.md](docs/README.md): Docs index for this repo.
-- [docs/install.md](docs/install.md): Mac installer (with the one-time Open Anyway step), one-line bootstrap (install.sh / install.ps1: what it does, options, CLI equivalents, run at login, Network setting, uninstall), upgrade (PyPI/crates.io index lag and network failures run the same full install again, then stop with exit 1 and the command to re-run; a port changed in a console is kept; anything left out, e.g. local voice on a system without its wheels, is said in red), terminal console and AbstractCode's terminal client built by default (`--no-console`, `--no-code-cli`), the commands you get (every command on PATH with what it does: `abstractgateway-config` is the gateway's admin command; all of AbstractCore's commands, its apps `summarizer`/`extractor`/`judge`/`intent`/`deepsearch` included, and the voice, vision and music commands, unless `--no-core-cli`; a package whose name is taken is left out), signing `abstractcode` in (`abstractcode login --token <admin token>` once, or `abstractgateway apps tui-command code` on the gateway's computer), headless or remote machine setup (the start-at-login question and the console offer over SSH, the terminal console with `--gateway-url` and `--token`, its Network screen `N`, one SSH tunnel for the console and every app at `/apps/<app>/`), the local gateway pointer, Light / Apple / GPU chooser, GPU on Linux and Windows (NVIDIA; GPU voices: AbstractVoice's `onnx-cuda` extra gives Supertonic and Piper ONNX Runtime's CUDA build, checked and rewritten once when the CPU build won; measured install and per-capability timings on a Quadro RTX 5000; speech input set in the fresh setup and `av<19`, sequential CPU offload next to a loaded text model, loaded image models reused), right after a release (the index-lag and network retry), generated manifest contract.
+- [docs/install.md](docs/install.md): Mac installer (with the one-time Open Anyway step), one-line bootstrap (install.sh / install.ps1: what it does, options, CLI equivalents, run at login, Network setting, uninstall), upgrade (PyPI/crates.io index lag and network failures run the same full install again, then stop with exit 1 and the command to re-run; a port changed in a console is kept; anything left out, e.g. local voice on a system without its wheels, is said in red), terminal console and AbstractCode's terminal client built by default (`--no-console`, `--no-code-cli`), the commands you get (every command on PATH with what it does: `abstractgateway-config` is the gateway's admin command; all of AbstractCore's commands, its apps `summarizer`/`extractor`/`judge`/`intent`/`deepsearch` included, and the voice, vision and music commands, unless `--no-core-cli`; a package whose name is taken is left out), signing `abstractcode` in (`abstractcode login --token <admin token>` once, or, on the gateway's computer with AbstractGateway 0.25.0 and the matching AbstractCode, plain `abstractcode`, which signs in by itself), headless or remote machine setup (the start-at-login question and the console offer over SSH, the terminal console with `--gateway-url` and `--token`, its Network screen `N`, one SSH tunnel for the console and every app at `/apps/<app>/`), the local gateway pointer, Light / Apple / GPU chooser, GPU on Linux and Windows (NVIDIA; GPU voices: AbstractVoice's `onnx-cuda` extra gives Supertonic and Piper ONNX Runtime's CUDA build, checked and rewritten once when the CPU build won; measured install and per-capability timings on a Quadro RTX 5000; speech input set in the fresh setup and `av<19`, sequential CPU offload next to a loaded text model, loaded image models reused), right after a release (the index-lag and network retry), generated manifest contract.
 - [docs/installers/README.md](docs/installers/README.md): Install design: script bootstrap + gateway console (strategy, per-OS journeys, components, OS security/sudo/UAC/execution policy, manifest, operations).
 - [docs/deploy-linux.md](docs/deploy-linux.md): A fresh Linux server, copy-paste: NVIDIA driver (`ubuntu-drivers-common` first on cloud images), the one-line install, the gateway as a systemd user service with `sudo loginctl enable-linger` (without it the service stops at SSH logout and does not start at boot), sign-in through an SSH tunnel, a first GGUF model on llama.cpp (not LM Studio), the default voice download (`abstractgateway models download supertonic supertonic-3`), apps, uninstall, a second gateway on the same host (`--instance NAME --port N`: its own tool dir, data dir, AbstractCore config, app ports, `abstractgateway-NAME.service` and Funnel https port), FAQ.
 - [docs/getting-started.md](docs/getting-started.md): Practical entry paths (core, runtime, gateway, UIs, bundles).
@@ -2174,8 +2174,8 @@ The commands it puts on PATH (in `~/.local/bin`; open a new terminal), each list
   `--gateway-url` and `--token`.
 - `abstractcode`: AbstractCode's terminal client. Sign it in once with
   `abstractcode login --token <admin token>` (the summary prints this line with your token), then
-  run `abstractcode`; or, on the gateway's computer, `abstractgateway apps tui-command code` opens
-  it signed in without a token.
+  run `abstractcode`. On the gateway's computer, with AbstractGateway 0.25.0 and the matching
+  AbstractCode, run `abstractcode`: it signs in by itself.
 - AbstractCore's commands: `abstractcore` (also `abstractcore-config`: setup wizard, models,
   engines, `serve`), `abstractcore-chat` (a chat in the terminal), `abstractcore-endpoint` (a
   single-model `/v1` server), and its apps `summarizer` (summarize a document), `extractor`
@@ -2515,8 +2515,8 @@ the gateway default then runs at its next turn. See [Agent sessions](agent-sessi
 A coding client for durable agentic sessions on the gateway you started above. The installer
 already built the Rust terminal client, `abstractcode`; sign it in once with
 `abstractcode login --token <admin token>` (the installer summary prints the line with your token),
-or open it signed in on the gateway's computer with `abstractgateway apps tui-command code` (see
-[Commands you get](install.md#commands-you-get)). Otherwise install it from crates.io (or download a prebuilt binary from the
+or, on the gateway's computer, run `abstractcode` (with AbstractGateway 0.25.0 and the matching
+AbstractCode it signs in by itself; see [Commands you get](install.md#commands-you-get)). Otherwise install it from crates.io (or download a prebuilt binary from the
 [AbstractCode GitHub release](https://github.com/lpalbou/AbstractCode/releases)), or run the
 browser client (the gateway console's **Apps** page opens it at `/apps/code/`, or run it with
 `npx`):
@@ -4902,10 +4902,8 @@ The gateway's own commands, and the two terminal clients built with cargo:
   `login` checks the token and keeps it in AbstractCode's own login store,
   `~/.abstractcode/gateway.json` (readable by you only). Without `--gateway-url`, `abstractcode`
   finds this computer's gateway through the gateway pointer, on whichever port it runs.
-- On the gateway's computer, SSH included: `abstractgateway apps tui-command code`. It prints a
-  one-time line (valid 2 minutes) that opens `abstractcode` signed in as you, without you handling
-  a token (add `--data-dir <dir>` for an install with a custom data directory; the summary shows
-  it).
+- On the gateway's computer, with AbstractGateway 0.25.0 and the matching AbstractCode: run
+  `abstractcode`. It signs in by itself as the gateway's admin account, with nothing to set up.
 
 If `abstractcode` starts without a valid sign-in, it says so and names both ways. The admin token
 is in `<data dir>/auth/bootstrap-admin-token`; `abstractgateway-config status` prints the data

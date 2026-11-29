@@ -3975,11 +3975,8 @@ if [ -n "$_tui_tok" ]; then _tok_arg="--token $_tui_tok"
 else _tok_arg="--token <admin token: cat $(q "$TOKEN_FILE")>"; fi
 TUI_CMD="$_tui_exe --gateway-url $BASE_URL $_tok_arg"
 # AbstractCode's terminal client signs in once with the admin token given directly (the installer
-# never saves it for you) and then follows the gateway pointer, so no --gateway-url. On this
-# machine `abstractgateway apps tui-command code` opens it signed in without handling a token (it
-# finds the gateway through its data dir: a custom one is passed on).
+# never saves it for you) and then follows the gateway pointer, so no --gateway-url.
 CODE_LOGIN="$_code_exe login $_tok_arg"
-TUI_COMMAND="$AF_GW_CMD apps tui-command code"; [ "$DATA_DIR_CUSTOM" = 1 ] && TUI_COMMAND="$TUI_COMMAND --data-dir $(q "$DATA_DIR")"
 # Linux: a systemd user service stops with the user's last session (an SSH logout) and does not
 # start at boot unless lingering is on. Said wherever start at login is on or suggested.
 LINGER_LINE=""
@@ -4069,7 +4066,6 @@ if [ "$PRINT" = 0 ] && [ "$NO_START" = 0 ]; then
         echo "  AbstractCode, the coding client, in the terminal:"
         echo "  Sign in (terminal, once): $CODE_LOGIN"
         echo "    then run: $_code_exe"
-        echo "    or, on this machine, without a token: $TUI_COMMAND"
     else
         echo "  AbstractCode (terminal): not installed: $CODE_WHY"
         [ -n "$CODE_ALT" ] && echo "    $CODE_ALT"
@@ -4132,7 +4128,7 @@ printf '  %-11s %s\n' "Console:" "$BASE_URL/console" \
     "Release:" "$([ "$IS_RELEASE" = 1 ] && echo "AbstractFramework $AF_FRAMEWORK_VERSION" || echo "$TARGET (not a recorded AbstractFramework release)")" \
     "Gateway:" "$GW_SPEC ($PROFILE profile)" \
     "Terminal:" "$([ "$CONSOLE_OK" = 1 ] && echo "$TUI_CMD" || echo "not installed ($CONSOLE_WHY)")" \
-    "Code:" "$(if [ "$CODE_OK" = 1 ] && [ "$CODE_SIGNED_IN" = 1 ]; then echo "$_code_exe   (signed in on this computer)"; elif [ "$CODE_OK" = 1 ]; then echo "$_code_exe   (sign in once: $CODE_LOGIN; or on this machine: $TUI_COMMAND)"; else echo "not installed ($CODE_WHY)"; fi)" \
+    "Code:" "$(if [ "$CODE_OK" = 1 ] && [ "$CODE_SIGNED_IN" = 1 ]; then echo "$_code_exe   (signed in on this computer)"; elif [ "$CODE_OK" = 1 ]; then echo "$_code_exe   (sign in once: $CODE_LOGIN)"; else echo "not installed ($CODE_WHY)"; fi)" \
     "Data dir:" "$DATA_DIR" "Logs:" "$LOG_DIR" "Mode:" "$MODE"
 echo ""
 # What each command on PATH is, so a new user knows what abstractgateway-config and the others do.
