@@ -4,6 +4,43 @@ All notable changes to AbstractFramework will be documented in this file.
 
 ## [Unreleased]
 
+## [0.15.0] - 2026-11-29
+
+Pins **AbstractGateway 0.25.0**, **AbstractRuntime 0.22.0**, **AbstractAssistant 0.20.0** (web 0.3.0),
+**AbstractObserver 0.14.0** and **AbstractCode 0.16.0** (terminal client); every other component keeps its
+0.14.5 version.
+
+### Added
+
+- **On the computer that runs the gateway, `abstractcode` works with nothing to set up.** A terminal there
+  runs `abstractcode` and is signed in, as the gateway's admin account; nothing to paste, and it still works
+  after the gateway restarts. To use your own account, `abstractcode login --account <name>` (your password is
+  asked without being shown) or `abstractcode login --token <value>`; `abstractcode logout` ends it. In the
+  console's Apps tab, "Open in Terminal" is there for every signed-in person and opens as that person.
+- **Automations read like a chat and are edited with one form** in Observer and the Assistant (desktop and web):
+  the trigger is the message, the result the answer; one header carries the parameters and the controls; the
+  form changes the task, the schedule (including a given time of day), the provider, model and reasoning, the
+  tools and the results.
+
+### Changed
+
+- **A failure never turns an automation off.** A run that cannot start or fails is recorded as a failed run with
+  its reason, and the automation tries again at its next scheduled time; one that stopped on an error comes back
+  by itself. Only a person starts, pauses, stops or archives an automation.
+- **The gateway's workflow folder is a parameter: `abstractgateway serve --flows-dir <folder>`** (optional). The
+  gateway remembers the folder it uses for its data folder, so a workflow that exists is used whatever copy of
+  the code runs. **Breaking:** the `ABSTRACTGATEWAY_FLOWS_DIR`, `ABSTRACTFRAMEWORK_WORKFLOWS_DIR` and
+  `ABSTRACTFLOW_FLOWS_DIR` environment variables are no longer read.
+
+### Removed
+
+- **`abstractgateway apps tui-command`.** A terminal on the gateway's computer runs `abstractcode` directly.
+
+### Security
+
+- **"Open in Terminal" trusts nothing from the request** (AbstractGateway 0.25.0), and a terminal's sign-in stops
+  working when its account is archived or disabled or its password or token changes.
+
 ## [0.14.5] - 2026-11-25
 
 Pins **AbstractGateway 0.24.1**; every other component keeps its 0.14.4 version.

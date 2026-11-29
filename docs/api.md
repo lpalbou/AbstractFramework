@@ -60,7 +60,7 @@ The response type returned by `llm.generate(...)`.
 
 ### `__version__`
 
-The meta-package version (`0.14.5` in this release).
+The meta-package version (`0.15.0` in this release).
 
 ### `RELEASE_VERSIONS`
 
@@ -88,7 +88,7 @@ not launchable apps. They appear as `npm_libraries` in the profile and install m
 ### `CRATE_RELEASE_VERSIONS`
 
 The three Rust terminal tools and four library crates, including `abstracttui-graph` and
-`abstracttui-mermaid`. The installers build Gateway console 0.18.1 and AbstractCode 0.15.0
+`abstracttui-mermaid`. The installers build Gateway console 0.18.1 and AbstractCode 0.16.0
 unless skipped. Published tools retain their own dependency lockfiles; listing a library
 version here does not replace dependencies embedded in a previously published tool.
 
