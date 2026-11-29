@@ -705,17 +705,20 @@ def test_install_sh_builds_the_code_cli_by_default_next_to_the_console(tmp_path:
     # Signed in once with the token given directly (never an environment variable, never saved by
     # the installer); no --gateway-url, so it follows the gateway pointer.
     assert code.startswith("  Code:       abstractcode   (sign in once: abstractcode login --token <admin token: cat ")
-    assert code.endswith("; or on this machine: abstractgateway apps tui-command code)")
+    assert code.endswith(">)") and "tui-command" not in out, "the removed `apps tui-command` is never printed"
     assert "--gateway-url" not in code and "ABSTRACTGATEWAY_AUTH_TOKEN" not in code
     assert "PLACEHOLDER" not in (ROOT / "scripts" / "install.sh").read_text(encoding="utf-8")
 
 
-def test_install_sh_tui_command_names_a_custom_data_dir(tmp_path: Path) -> None:
-    # `abstractgateway apps tui-command` finds the gateway and its token through the data dir:
-    # a custom one is passed on; the default one is not.
+def test_install_sh_summary_never_names_the_removed_tui_command(tmp_path: Path) -> None:
+    # `abstractgateway apps tui-command` was removed (AbstractGateway 0.25.0: `abstractcode` on the
+    # gateway's computer signs in by itself); a custom data dir changes nothing in the Code line.
     proc = _install_sh_print(tmp_path, "--no-tray", "--data-dir", str(tmp_path / "gwdata"), profile="light")
     assert proc.returncode == 0, proc.stderr
-    assert _detail(proc.stdout, "Code:").endswith(f"abstractgateway apps tui-command code --data-dir {tmp_path}/gwdata)")
+    assert "tui-command" not in proc.stdout
+    assert _detail(proc.stdout, "Code:").startswith("  Code:       abstractcode   (sign in once: abstractcode login --token ")
+    for script in ("install.sh", "install.ps1"):
+        assert "tui-command" not in (ROOT / "scripts" / script).read_text(encoding="utf-8"), script
 
 
 def test_install_sh_with_code_cli_is_kept_as_an_alias_of_the_default(tmp_path: Path) -> None:
@@ -844,7 +847,7 @@ def test_install_ps1_carries_the_same_cli_lists_and_flags() -> None:
     assert "Install-Crate 'AbstractCode''s terminal client' $codeName $codePin $codeExe $roots.Code" in ps1
     assert "$codeHave = Test-Crate $codeExe $codeName $codePin -AtLeast" in ps1
     assert "Write-Host \"  Sign in (terminal, once): $codeShown login --token $codeTok\"" in ps1
-    assert "Write-Host \"    or, on this machine, without a token: $tuiCommand\"" in ps1
+    assert "tuiCommand" not in ps1, "the removed `apps tui-command` line is gone"
     assert "PLACEHOLDER" not in ps1 and "AbstractCode (terminal): $codeCmd" not in ps1
     # A non-purge uninstall removes the terminal app gateways before 0.7.1 put in <data>\apps\bin
     # (only abstractcode, the gateway's one installable terminal app), and the folder when empty.

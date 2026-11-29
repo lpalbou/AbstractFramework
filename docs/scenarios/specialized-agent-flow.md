@@ -55,7 +55,7 @@ abstractcode --workflow my-agent
 
 ## Step 4: Deploy to a gateway
 
-Copy the `.flow` bundle into `ABSTRACTGATEWAY_FLOWS_DIR`.
+Copy the `.flow` bundle into the gateway's workflow folder (`abstractgateway serve --flows-dir <folder>`), or publish it from the Flow Editor.
 
 Then it will appear in:
 - Observer workflow picker

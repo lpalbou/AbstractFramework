@@ -861,10 +861,8 @@ The gateway's own commands, and the two terminal clients built with cargo:
   `login` checks the token and keeps it in AbstractCode's own login store,
   `~/.abstractcode/gateway.json` (readable by you only). Without `--gateway-url`, `abstractcode`
   finds this computer's gateway through the gateway pointer, on whichever port it runs.
-- On the gateway's computer, SSH included: `abstractgateway apps tui-command code`. It prints a
-  one-time line (valid 2 minutes) that opens `abstractcode` signed in as you, without you handling
-  a token (add `--data-dir <dir>` for an install with a custom data directory; the summary shows
-  it).
+- On the gateway's computer, with AbstractGateway 0.25.0 and the matching AbstractCode: run
+  `abstractcode`. It signs in by itself as the gateway's admin account, with nothing to set up.
 
 If `abstractcode` starts without a valid sign-in, it says so and names both ways. The admin token
 is in `<data dir>/auth/bootstrap-admin-token`; `abstractgateway-config status` prints the data

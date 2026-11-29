@@ -7,10 +7,11 @@ WorkflowBundles (`.flow`) are the portable distribution unit for VisualFlow work
 
 ## Where bundles live (gateway-first)
 
-On a gateway host, configure a bundles directory:
+On a gateway host, name a bundles directory when you start the gateway (it is
+remembered for later starts):
 
 ```bash
-export ABSTRACTGATEWAY_FLOWS_DIR="/path/to/workflows"   # contains *.flow
+abstractgateway serve --flows-dir /path/to/workflows   # contains *.flow
 ```
 
 The gateway discovers and serves bundles to thin clients via discovery endpoints.

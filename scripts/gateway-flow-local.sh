@@ -37,7 +37,7 @@ OBSERVER_PUBLIC_HOST="${OBSERVER_PUBLIC_HOST:-${ABSTRACTOBSERVER_PUBLIC_HOST:-$P
 GATEWAY_URL="${GATEWAY_URL:-http://${GATEWAY_CONNECT_HOST}:${GATEWAY_PORT}}"
 RUNTIME_DIR="${RUNTIME_DIR:-${ABSTRACTFRAMEWORK_RUNTIME_DIR:-$ROOT_DIR/runtime}}"
 GATEWAY_RUNTIME_DIR="${GATEWAY_RUNTIME_DIR:-${ABSTRACTGATEWAY_DATA_DIR:-$RUNTIME_DIR}}"
-GATEWAY_FLOWS_DIR="${GATEWAY_FLOWS_DIR:-${ABSTRACTGATEWAY_FLOWS_DIR:-$ROOT_DIR/abstractgateway/flows/bundles}}"
+GATEWAY_FLOWS_DIR="${GATEWAY_FLOWS_DIR:-$ROOT_DIR/abstractgateway/flows/bundles}"
 LOG_DIR="${LOG_DIR:-$RUNTIME_DIR/logs}"
 # Backlog/triage browsing needs the repo root; without it the whole /backlog +
 # /reports family answers 404 "not configured" (operator incident 2026-07-13).
@@ -869,7 +869,6 @@ export ABSTRACTGATEWAY_HOST="$GATEWAY_HOST"
 export ABSTRACTGATEWAY_PORT="$GATEWAY_PORT"
 export ABSTRACTGATEWAY_ALLOWED_ORIGINS="${ABSTRACTGATEWAY_ALLOWED_ORIGINS:-$DEFAULT_GATEWAY_ALLOWED_ORIGINS}"
 export ABSTRACTGATEWAY_DATA_DIR="$GATEWAY_RUNTIME_DIR"
-export ABSTRACTGATEWAY_FLOWS_DIR="$GATEWAY_FLOWS_DIR"
 export ABSTRACTGATEWAY_USER_AUTH="${ABSTRACTGATEWAY_USER_AUTH:-1}"
 export ABSTRACTFLOW_HOST="$FLOW_HOST"
 export ABSTRACTFLOW_PORT="$FLOW_PORT"
@@ -932,7 +931,7 @@ is_truthy "$VERBOSE" && echo "  command: $PYTHON_BIN -P -m abstractgateway.cli s
 # -P (safe path): keep the launch cwd off sys.path so repo folders named like
 # installed packages (abstractvoice/) cannot shadow them (2026-07-17 incident).
 gateway_backlog_flags "$PYTHON_BIN" "$ROOT_DIR" ""
-"$PYTHON_BIN" -P -m abstractgateway.cli serve --host "$GATEWAY_HOST" --port "$GATEWAY_PORT" ${GATEWAY_SERVE_FLAGS[@]+"${GATEWAY_SERVE_FLAGS[@]}"} >"$GATEWAY_LOG" 2>&1 &
+"$PYTHON_BIN" -P -m abstractgateway.cli serve --host "$GATEWAY_HOST" --port "$GATEWAY_PORT" --flows-dir "$GATEWAY_FLOWS_DIR" ${GATEWAY_SERVE_FLAGS[@]+"${GATEWAY_SERVE_FLAGS[@]}"} >"$GATEWAY_LOG" 2>&1 &
 GATEWAY_PID=$!
 
 if ! wait_for_url "$GATEWAY_HEALTH_URL" "$STARTUP_TIMEOUT_S" "$GATEWAY_PID"; then
@@ -1035,7 +1034,7 @@ if is_truthy "$VERBOSE"; then
 Runtime:
   Root:    $RUNTIME_DIR
   Gateway: $ABSTRACTGATEWAY_DATA_DIR
-  Bundles: $ABSTRACTGATEWAY_FLOWS_DIR
+  Bundles: $GATEWAY_FLOWS_DIR
   Caps:    $GATEWAY_CAPABILITIES_URL
 EOF
 fi

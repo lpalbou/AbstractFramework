@@ -1401,7 +1401,6 @@ function Main {
     if ($Port -eq 0 -and $env:AF_PORT) { $Port = [int]$env:AF_PORT }
     if (-not $Pin -and $env:AF_PIN) { $Pin = $env:AF_PIN }
     if (-not $From -and $env:AF_FROM) { $From = $env:AF_FROM }
-    $dataDirCustom = [bool]($DataDir -or $env:AF_DATA_DIR -or $env:ABSTRACTGATEWAY_DATA_DIR)
     $pointerFile = Join-Path $homeDir '.abstractframework\gateway.json'
     $kept = @()
     if (-not $DataDir) {
@@ -1413,7 +1412,7 @@ function Main {
             # is kept when it holds this installer's state.
             $ptrDir = Get-PointerDataDir $pointerFile
             if ($ptrDir -and ((Resolve-DirPath $ptrDir) -ne (Resolve-DirPath $DataDir)) -and (Test-Path -LiteralPath (Join-Path $ptrDir 'bootstrap.env'))) {
-                $DataDir = $ptrDir; $dataDirCustom = $true; $kept += "-DataDir $ptrDir"
+                $DataDir = $ptrDir; $kept += "-DataDir $ptrDir"
             }
         }
     }
@@ -2728,10 +2727,7 @@ function Main {
     $codeTok = if ($tuiTok) { $tuiTok } else { "<admin token: Get-Content '$tokenPath'>" }
     $tuiCmd = "$tuiExe --gateway-url $baseUrl --token $codeTok"
     # AbstractCode's terminal client signs in once with the admin token given directly (the installer
-    # never saves it for you), then follows the gateway pointer, so no --gateway-url. On this machine
-    # `abstractgateway apps tui-command code` opens it signed in without handling a token.
-    $tuiCommand = 'abstractgateway apps tui-command code'
-    if ($dataDirCustom) { $tuiCommand += " --data-dir $(Format-Arg $DataDir)" }
+    # never saves it for you), then follows the gateway pointer, so no --gateway-url.
     if (-not $script:DryRun -and -not $NoStart) {
         Write-Host '  Configure it from either console (the same settings, both need this machine):'
         # An opened claim link is spent (the browser redeemed it): show the plain address then.
@@ -2747,13 +2743,12 @@ function Main {
             Write-Host '  AbstractCode, the coding client, in the terminal:'
             Write-Host "  Sign in (terminal, once): $codeShown login --token $codeTok"
             Write-Host "    then run: $codeShown"
-            Write-Host "    or, on this machine, without a token: $tuiCommand"
         } else { Write-Host "  AbstractCode (terminal): not installed: $codeWhy" }
         Write-Host ''
     }
     Write-Host "  Console:    $baseUrl/console"
     Write-Host "  Terminal:   $(if ($consoleOk) { $tuiCmd } else { "not installed ($consoleWhy)" })"
-    Write-Host "  Code:       $(if ($codeOk -and $codeSignedIn) { "$codeShown   (signed in on this computer)" } elseif ($codeOk) { "$codeShown   (sign in once: $codeShown login --token $codeTok; or on this machine: $tuiCommand)" } else { "not installed ($codeWhy)" })"
+    Write-Host "  Code:       $(if ($codeOk -and $codeSignedIn) { "$codeShown   (signed in on this computer)" } elseif ($codeOk) { "$codeShown   (sign in once: $codeShown login --token $codeTok)" } else { "not installed ($codeWhy)" })"
     Write-Host "  Release:    $(if ($isRelease) { "AbstractFramework $AfFrameworkVersion" } else { "$target (not a recorded AbstractFramework release)" })"
     Write-Host "  Gateway:    $gwSpec ($profileName profile)"
     Write-Host "  Data dir:   $DataDir"

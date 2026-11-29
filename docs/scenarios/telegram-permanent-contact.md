@@ -36,8 +36,8 @@ The Telegram tools (`send_telegram_message` and the others) are built into Abstr
 You need a normal gateway configuration plus Telegram bridge settings. At minimum:
 
 ```bash
-# Bundles (*.flow). Include the shipped `basic-agent` bundle (and any custom bundles).
-export ABSTRACTGATEWAY_FLOWS_DIR="/path/to/bundles"
+# Bundles (*.flow): the `--flows-dir` parameter below. Include the shipped `basic-agent`
+# bundle (and any custom bundles).
 export ABSTRACTGATEWAY_DATA_DIR="$PWD/runtime/gateway"
 
 # Tool execution + approvals:
@@ -71,7 +71,7 @@ export ABSTRACT_TELEGRAM_ALLOWED_USERS="123456789"
 Then start the gateway:
 
 ```bash
-abstractgateway serve --host 127.0.0.1 --port 8080
+abstractgateway serve --host 127.0.0.1 --port 8080 --flows-dir /path/to/bundles
 ```
 
 Notes:

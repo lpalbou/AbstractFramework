@@ -6,7 +6,8 @@
 # Local-code twin: gateway-local.sh
 # Usage: gateway.sh [--print]   (--print: show the serve command and exit)
 # Config via env: ABSTRACTGATEWAY_HOST/PORT, ABSTRACTGATEWAY_DATA_DIR,
-#   ABSTRACTGATEWAY_AUTH_TOKEN, ABSTRACTGATEWAY_FLOWS_DIR, provider/model.
+#   ABSTRACTGATEWAY_AUTH_TOKEN, provider/model. The workflow folder is the gateway's
+#   own `--flows-dir` parameter (not set here: the data folder remembers its folder).
 set -euo pipefail
 source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/lib/apps_common.sh"
 
