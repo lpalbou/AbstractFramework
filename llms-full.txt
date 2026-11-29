@@ -22,7 +22,7 @@ that stopped on an error comes back by itself; automations read like a chat and 
 Observer and the Assistant; on the computer that runs the gateway, `abstractcode` works with nothing to set up, and
 "Open in Terminal" opens as the person signed in; the gateway remembers its workflow folder, set with the optional
 `serve --flows-dir` (the `ABSTRACTGATEWAY_FLOWS_DIR` variable is no longer read). Pins AbstractGateway 0.25.0,
-AbstractRuntime 0.22.0, AbstractAssistant 0.20.0, AbstractVision 0.3.38, Observer 0.14.0 and AbstractCode 0.16.0.
+AbstractRuntime 0.22.0, AbstractAssistant 0.20.0, AbstractVision 0.3.39, Observer 0.14.0 and AbstractCode 0.16.0.
 
 **What's new in 0.14.5** ([CHANGELOG](CHANGELOG.md#0145---2026-11-25)): on Windows, Update works from the gateway's tray,
 its web and terminal consoles and `abstractgateway update` (AbstractGateway 0.24.1): the installer runs in its own PowerShell
@@ -374,7 +374,7 @@ the dependency versions in their published lockfiles.
 | PyPI | `AbstractMemory` | 0.5.2 |
 | PyPI | `abstractsemantics` | 0.0.5 |
 | PyPI | `abstractvoice` | 0.21.1 |
-| PyPI | `abstractvision` | 0.3.38 |
+| PyPI | `abstractvision` | 0.3.39 |
 | PyPI | `abstractmusic` | 0.1.17 |
 | PyPI | `abstract3d` | 0.3.2 |
 | PyPI | `abstractassistant` | 0.20.0 |
@@ -664,7 +664,7 @@ Notes for LLMs working in this repo:
 - [abstractframework/__init__.py](abstractframework/__init__.py): `RELEASE_VERSIONS`, `NPM_RELEASE_VERSIONS`, `NPM_LIBRARY_RELEASE_VERSIONS`, `CRATE_RELEASE_VERSIONS`, `get_release_profile()`, `print_status()`.
 - [docs/installers/install-manifest.json](docs/installers/install-manifest.json): Generated install manifest, schema v2 (pins, profiles, npm apps, `bootstrap` gateway pin/scripts/flags, console-first `post_install`).
 - [scripts/install.sh](scripts/install.sh) / [scripts/install.ps1](scripts/install.ps1): The bootstrap installers.
-- AbstractFramework 0.15.0 pins 15 Python components with `==`, including AbstractGateway 0.25.0, AbstractCore 2.39.0, AbstractRuntime 0.22.0, AbstractMemory 0.5.2, AbstractAgent 0.6.1, AbstractSkill 0.3.13, AbstractVoice 0.21.1, AbstractVision 0.3.38, Assistant 0.20.0, Notes 0.3.1, Camera 0.2.1 and Avatar 0.2.0. See the [complete matrix](README.md#release-matrix-abstractframework-0150).
+- AbstractFramework 0.15.0 pins 15 Python components with `==`, including AbstractGateway 0.25.0, AbstractCore 2.39.0, AbstractRuntime 0.22.0, AbstractMemory 0.5.2, AbstractAgent 0.6.1, AbstractSkill 0.3.13, AbstractVoice 0.21.1, AbstractVision 0.3.39, Assistant 0.20.0, Notes 0.3.1, Camera 0.2.1 and Avatar 0.2.0. See the [complete matrix](README.md#release-matrix-abstractframework-0150).
 - Seven npm apps (the Assistant web app included; its manifest id is the gateway's `assistant-web`) and seven shared npm libraries are recorded separately; libraries are never launched. Seven crate versions are recorded, including both TUI extensions. Published terminal tools retain their own dependency lockfiles.
 - Profiles: light (remote-only), apple (`abstractframework[apple]`, macOS 14+ Apple Silicon), gpu (`abstractframework[gpu]`); Python 3.10-3.13 (F5-TTS voice cloning in apple/gpu needs 3.11+).
 
@@ -753,7 +753,7 @@ dependencies = [
     # Capability plugins are remote-first by default; local runtimes live behind
     # their package-specific `apple`/`gpu` (or `all-*`) extras.
     "abstractvoice==0.21.1",
-    "abstractvision==0.3.38",
+    "abstractvision==0.3.39",
     "abstractmusic==0.1.17",
     "abstract3d==0.3.2",
     "abstractcamera==0.2.1",
@@ -852,7 +852,7 @@ RELEASE_VERSIONS: dict[str, str] = {
     "abstractmemory": "0.5.2",
     "abstractsemantics": "0.0.5",
     "abstractvoice": "0.21.1",
-    "abstractvision": "0.3.38",
+    "abstractvision": "0.3.39",
     "abstractmusic": "0.1.17",
     "abstract3d": "0.3.2",
     "abstractassistant": "0.20.0",
@@ -1935,7 +1935,7 @@ to claim that a different set of versions is the pinned release.
 - [AbstractSkill 0.3.13](https://raw.githubusercontent.com/lpalbou/AbstractSkill/v0.3.13/skills/abstractskill/SKILL.md): curated skill installation and management.
 - [AbstractSemantics 0.0.5](https://raw.githubusercontent.com/lpalbou/AbstractSemantics/v0.0.5/README.md): semantic predicates and validation.
 - [AbstractVoice 0.21.1](https://raw.githubusercontent.com/lpalbou/AbstractVoice/v0.21.1/README.md): speech capabilities.
-- [AbstractVision 0.3.38](https://raw.githubusercontent.com/lpalbou/AbstractVision/v0.3.38/README.md): image and video capabilities.
+- [AbstractVision 0.3.39](https://raw.githubusercontent.com/lpalbou/AbstractVision/v0.3.39/README.md): image and video capabilities.
 - [AbstractMusic 0.1.17](https://raw.githubusercontent.com/lpalbou/AbstractMusic/v0.1.17/README.md): music generation.
 - [Abstract3D 0.3.2](https://raw.githubusercontent.com/lpalbou/Abstract3D/v0.3.2/README.md): 3D capabilities.
 - [AbstractCamera 0.2.1](https://raw.githubusercontent.com/lpalbou/AbstractCamera/v0.2.1/skills/camera-piloting/SKILL.md): camera capture tools.
@@ -5167,7 +5167,7 @@ installer, which adds PyTorch's CUDA build and llama.cpp's prebuilt GPU build
 `abstractframework` 0.15.0 pins the Python matrix listed in the
 [release matrix](../README.md#release-matrix-abstractframework-0144), including
 `abstractgateway==0.25.0`, `abstractcore==2.39.0`, `AbstractRuntime==0.22.0`, `AbstractMemory==0.5.2`,
-`abstractagent==0.6.1`, `abstractvoice==0.21.1`, `abstractvision==0.3.38`, `abstractassistant==0.20.0`,
+`abstractagent==0.6.1`, `abstractvoice==0.21.1`, `abstractvision==0.3.39`, `abstractassistant==0.20.0`,
 `abstractskill==0.3.13`, `abstractnote==0.3.1`, `abstractcamera==0.2.1` and `abstractavatar==0.2.0`. The `apple` and `gpu` extras
 select local-engine dependencies at the same component versions.
 `abstractframework doctor` reports installed packages that differ from these pins.

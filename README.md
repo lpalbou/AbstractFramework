@@ -18,7 +18,7 @@ that stopped on an error comes back by itself; automations read like a chat and 
 Observer and the Assistant; on the computer that runs the gateway, `abstractcode` works with nothing to set up, and
 "Open in Terminal" opens as the person signed in; the gateway remembers its workflow folder, set with the optional
 `serve --flows-dir` (the `ABSTRACTGATEWAY_FLOWS_DIR` variable is no longer read). Pins AbstractGateway 0.25.0,
-AbstractRuntime 0.22.0, AbstractAssistant 0.20.0, AbstractVision 0.3.38, Observer 0.14.0 and AbstractCode 0.16.0.
+AbstractRuntime 0.22.0, AbstractAssistant 0.20.0, AbstractVision 0.3.39, Observer 0.14.0 and AbstractCode 0.16.0.
 
 **What's new in 0.14.5** ([CHANGELOG](CHANGELOG.md#0145---2026-11-25)): on Windows, Update works from the gateway's tray,
 its web and terminal consoles and `abstractgateway update` (AbstractGateway 0.24.1): the installer runs in its own PowerShell
@@ -370,7 +370,7 @@ the dependency versions in their published lockfiles.
 | PyPI | `AbstractMemory` | 0.5.2 |
 | PyPI | `abstractsemantics` | 0.0.5 |
 | PyPI | `abstractvoice` | 0.21.1 |
-| PyPI | `abstractvision` | 0.3.38 |
+| PyPI | `abstractvision` | 0.3.39 |
 | PyPI | `abstractmusic` | 0.1.17 |
 | PyPI | `abstract3d` | 0.3.2 |
 | PyPI | `abstractassistant` | 0.20.0 |

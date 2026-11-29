@@ -7,7 +7,7 @@ All notable changes to AbstractFramework will be documented in this file.
 ## [0.15.0] - 2026-11-29
 
 Pins **AbstractGateway 0.25.0**, **AbstractRuntime 0.22.0**, **AbstractAssistant 0.20.0** (web 0.3.0),
-**AbstractVision 0.3.38**, **AbstractObserver 0.14.0** and **AbstractCode 0.16.0** (terminal client); every other
+**AbstractVision 0.3.39**, **AbstractObserver 0.14.0** and **AbstractCode 0.16.0** (terminal client); every other
 component keeps its 0.14.5 version (AbstractCore stays 2.39.0, the version AbstractGateway 0.25.0 pins).
 
 ### Added
@@ -24,9 +24,10 @@ component keeps its 0.14.5 version (AbstractCore stays 2.39.0, the version Abstr
 
 ### Changed
 
-- **AbstractVision 0.3.38** (from 0.3.36): MLX-Gen 0.40.3 on macOS, image-to-image with a strength setting,
-  masked and multi-reference edits, outpaint and reframe, video-to-video and video restoration (its own changelog
-  lists them). Checked with AbstractCore 2.39.0: its plugin tests pass against it.
+- **AbstractVision 0.3.39** (from 0.3.36): MLX-Gen 0.40.4 on macOS (Bonsai image generation completes),
+  image-to-image with a strength setting, masked and multi-reference edits, outpaint and reframe, video-to-video
+  and video restoration (its own changelog lists them). Checked with AbstractCore 2.39.0: its plugin tests pass
+  against it.
 - **A failure never turns an automation off.** A run that cannot start or fails is recorded as a failed run with
   its reason, and the automation tries again at its next scheduled time; one that stopped on an error comes back
   by itself. Only a person starts, pauses, stops or archives an automation.

@@ -1119,7 +1119,7 @@ installer, which adds PyTorch's CUDA build and llama.cpp's prebuilt GPU build
 `abstractframework` 0.15.0 pins the Python matrix listed in the
 [release matrix](../README.md#release-matrix-abstractframework-0144), including
 `abstractgateway==0.25.0`, `abstractcore==2.39.0`, `AbstractRuntime==0.22.0`, `AbstractMemory==0.5.2`,
-`abstractagent==0.6.1`, `abstractvoice==0.21.1`, `abstractvision==0.3.38`, `abstractassistant==0.20.0`,
+`abstractagent==0.6.1`, `abstractvoice==0.21.1`, `abstractvision==0.3.39`, `abstractassistant==0.20.0`,
 `abstractskill==0.3.13`, `abstractnote==0.3.1`, `abstractcamera==0.2.1` and `abstractavatar==0.2.0`. The `apple` and `gpu` extras
 select local-engine dependencies at the same component versions.
 `abstractframework doctor` reports installed packages that differ from these pins.

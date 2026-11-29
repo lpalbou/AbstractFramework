@@ -30,7 +30,7 @@ RELEASE_VERSIONS: dict[str, str] = {
     "abstractmemory": "0.5.2",
     "abstractsemantics": "0.0.5",
     "abstractvoice": "0.21.1",
-    "abstractvision": "0.3.38",
+    "abstractvision": "0.3.39",
     "abstractmusic": "0.1.17",
     "abstract3d": "0.3.2",
     "abstractassistant": "0.20.0",
