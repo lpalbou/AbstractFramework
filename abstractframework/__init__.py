@@ -22,10 +22,10 @@ __author__ = "Laurent-Philippe Albou"
 __license__ = "MIT"
 
 RELEASE_VERSIONS: dict[str, str] = {
-    "abstractcore": "2.39.0",
-    "abstractruntime": "0.22.0",
-    "abstractagent": "0.6.1",
-    "abstractgateway": "0.25.0",
+    "abstractcore": "2.41.0",
+    "abstractruntime": "0.22.1",
+    "abstractagent": "0.7.0",
+    "abstractgateway": "0.26.0",
     "abstractskill": "0.3.13",
     "abstractmemory": "0.5.2",
     "abstractsemantics": "0.0.5",

@@ -17,8 +17,10 @@ Think of it as an **agentic OS**: durable runs + replay-first observability + mu
 that stopped on an error comes back by itself; automations read like a chat and are edited with one shared form in
 Observer and the Assistant; on the computer that runs the gateway, `abstractcode` works with nothing to set up, and
 "Open in Terminal" opens as the person signed in; the gateway remembers its workflow folder, set with the optional
-`serve --flows-dir` (the `ABSTRACTGATEWAY_FLOWS_DIR` variable is no longer read). Pins AbstractGateway 0.25.0,
-AbstractRuntime 0.22.0, AbstractAssistant 0.20.0, AbstractVision 0.3.39, Observer 0.14.0 and AbstractCode 0.16.0.
+`serve --flows-dir` (the `ABSTRACTGATEWAY_FLOWS_DIR` variable is no longer read). Two runs of the same workflow no
+longer mix their values, a shell command reports a failing pipeline stage, and the console shows a loading ring on
+every tab. Pins AbstractGateway 0.26.0, AbstractCore 2.41.0, AbstractRuntime 0.22.1, AbstractAgent 0.7.0,
+AbstractAssistant 0.20.0, AbstractVision 0.3.39, Observer 0.14.0 and AbstractCode 0.16.0.
 
 **What's new in 0.14.5** ([CHANGELOG](CHANGELOG.md#0145---2026-11-25)): on Windows, Update works from the gateway's tray,
 its web and terminal consoles and `abstractgateway update` (AbstractGateway 0.24.1): the installer runs in its own PowerShell
@@ -199,7 +201,7 @@ abstractgateway update --check          # what the next upgrade changes; `abstra
 ```
 
 Container images are published for the gateway and the AbstractCore server:
-`ghcr.io/lpalbou/abstractgateway:0.25.0` and `ghcr.io/lpalbou/abstractcore-server:2.39.0`.
+`ghcr.io/lpalbou/abstractgateway:0.26.0` and `ghcr.io/lpalbou/abstractcore-server:2.41.0`.
 
 For artifact and runtime-resource investigation, see
 [Runtime artifacts and retrieval](docs/guide/runtime-artifacts.md).
@@ -362,10 +364,10 @@ the dependency versions in their published lockfiles.
 
 | Registry | Package | Version |
 |---|---|---|
-| PyPI | `abstractcore` | 2.39.0 |
-| PyPI | `AbstractRuntime` | 0.22.0 |
-| PyPI | `abstractagent` | 0.6.1 |
-| PyPI | `abstractgateway` | 0.25.0 |
+| PyPI | `abstractcore` | 2.41.0 |
+| PyPI | `AbstractRuntime` | 0.22.1 |
+| PyPI | `abstractagent` | 0.7.0 |
+| PyPI | `abstractgateway` | 0.26.0 |
 | PyPI | `abstractskill` | 0.3.13 |
 | PyPI | `AbstractMemory` | 0.5.2 |
 | PyPI | `abstractsemantics` | 0.0.5 |

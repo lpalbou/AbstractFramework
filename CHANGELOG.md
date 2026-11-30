@@ -6,9 +6,9 @@ All notable changes to AbstractFramework will be documented in this file.
 
 ## [0.15.0] - 2026-11-29
 
-Pins **AbstractGateway 0.25.0**, **AbstractRuntime 0.22.0**, **AbstractAssistant 0.20.0** (web 0.3.0),
-**AbstractVision 0.3.39**, **AbstractObserver 0.14.0** and **AbstractCode 0.16.0** (terminal client); every other
-component keeps its 0.14.5 version (AbstractCore stays 2.39.0, the version AbstractGateway 0.25.0 pins).
+Pins **AbstractGateway 0.26.0**, **AbstractCore 2.41.0**, **AbstractRuntime 0.22.1**, **AbstractAgent 0.7.0**,
+**AbstractAssistant 0.20.0** (web 0.3.0), **AbstractVision 0.3.39**, **AbstractObserver 0.14.0** and
+**AbstractCode 0.16.0** (terminal client); every other component keeps its 0.14.5 version.
 
 ### Added
 
@@ -24,10 +24,19 @@ component keeps its 0.14.5 version (AbstractCore stays 2.39.0, the version Abstr
 
 ### Changed
 
+- **The console starts faster after a restart and shows when it is loading** (AbstractGateway 0.26.0). A workflow
+  file is compiled once per gateway process instead of once per person; the Apps page draws at once and checks for
+  updates afterwards; every tab and panel shows a loading ring until its data or an error replaces it.
+- **Shell commands report failures truthfully** (AbstractCore 2.41.0). A failing command in a pipeline fails
+  `execute_command` and `shell_exec` on macOS and Linux (`cargo build | grep error | head` used to report success
+  when the build failed); `shell_exec` and `shell_write_stdin` return a structured result whose `rendered` field is
+  the text they returned before.
+- **A repeated failed tool call is refused with what happened** (AbstractAgent 0.7.0): the iteration it ran in, its
+  error and the last line of its stderr; the model is warned before a turn is ended for repeating. The hook events
+  `tool_failure_hint` and `tool_failure_hint_error` are removed.
 - **AbstractVision 0.3.39** (from 0.3.36): MLX-Gen 0.40.4 on macOS (Bonsai image generation completes),
   image-to-image with a strength setting, masked and multi-reference edits, outpaint and reframe, video-to-video
-  and video restoration (its own changelog lists them). Checked with AbstractCore 2.39.0: its plugin tests pass
-  against it.
+  and video restoration (its own changelog lists them). AbstractCore 2.41.0 requires it.
 - **A failure never turns an automation off.** A run that cannot start or fails is recorded as a failed run with
   its reason, and the automation tries again at its next scheduled time; one that stopped on an error comes back
   by itself. Only a person starts, pauses, stops or archives an automation.
@@ -44,6 +53,18 @@ component keeps its 0.14.5 version (AbstractCore stays 2.39.0, the version Abstr
 
 - **"Open in Terminal" trusts nothing from the request** (AbstractGateway 0.25.0), and a terminal's sign-in stops
   working when its account is archived or disabled or its password or token changes.
+
+### Fixed
+
+- **Two runs of the same workflow no longer mix their values** (AbstractRuntime 0.22.1). Runs of one workflow
+  ticking at the same moment could read each other's step outputs or stop with a false "Data edge cycle detected";
+  a workflow's fixed values (a literal list, a schema) could be changed by one run for the next; a step that failed
+  could be recorded as successful. A run's values now live with the run.
+- **On Linux, a shell session survives a timed-out command** (AbstractCore 2.41.0). Since 2.40.0 the call after a
+  timeout failed after 15 seconds and the session was closed with its working directory and environment.
+- **The entity window never shows or saves another entity's values** (AbstractGateway 0.26.0). An answer arriving
+  late from one entity's window could repaint the next one opened, and two settings were carried from one entity to
+  the next.
 
 ## [0.14.5] - 2026-11-25
 

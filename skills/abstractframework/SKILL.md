@@ -87,12 +87,12 @@ to claim that a different set of versions is the pinned release.
 
 ## Component routes for this profile
 
-- [AbstractCore 2.39.0](https://raw.githubusercontent.com/lpalbou/AbstractCore/v2.39.0/skills/abstractcore/SKILL.md): providers, model discovery and inference.
-- [AbstractRuntime 0.22.0](https://raw.githubusercontent.com/lpalbou/AbstractRuntime/v0.22.0/skills/abstractruntime/SKILL.md): durable workflows, effects and replay.
-- [AbstractGateway 0.25.0](https://raw.githubusercontent.com/lpalbou/AbstractGateway/v0.25.0/skills/abstractgateway/SKILL.md): HTTP control plane, authentication, models and apps.
+- [AbstractCore 2.41.0](https://raw.githubusercontent.com/lpalbou/AbstractCore/v2.41.0/skills/abstractcore/SKILL.md): providers, model discovery and inference.
+- [AbstractRuntime 0.22.1](https://raw.githubusercontent.com/lpalbou/AbstractRuntime/v0.22.1/skills/abstractruntime/SKILL.md): durable workflows, effects and replay.
+- [AbstractGateway 0.26.0](https://raw.githubusercontent.com/lpalbou/AbstractGateway/v0.26.0/skills/abstractgateway/SKILL.md): HTTP control plane, authentication, models and apps.
 - [AbstractMemory 0.5.2](https://raw.githubusercontent.com/lpalbou/AbstractMemory/v0.5.2/skills/abstractmemory/SKILL.md): durable memory and the diary graph.
 - [AbstractAssistant 0.20.0](https://raw.githubusercontent.com/lpalbou/AbstractAssistant/v0.20.0/skills/abstractassistant/SKILL.md): desktop, browser and Apple clients.
-- [AbstractAgent 0.6.1](https://raw.githubusercontent.com/lpalbou/AbstractAgent/v0.6.1/README.md): agent patterns.
+- [AbstractAgent 0.7.0](https://raw.githubusercontent.com/lpalbou/AbstractAgent/v0.7.0/README.md): agent patterns.
 - [AbstractSkill 0.3.13](https://raw.githubusercontent.com/lpalbou/AbstractSkill/v0.3.13/skills/abstractskill/SKILL.md): curated skill installation and management.
 - [AbstractSemantics 0.0.5](https://raw.githubusercontent.com/lpalbou/AbstractSemantics/v0.0.5/README.md): semantic predicates and validation.
 - [AbstractVoice 0.21.1](https://raw.githubusercontent.com/lpalbou/AbstractVoice/v0.21.1/README.md): speech capabilities.
