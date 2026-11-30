@@ -13,6 +13,15 @@ AbstractFramework is an ecosystem of composable packages for building AI systems
 
 Think of it as an **agentic OS**: durable runs + replay-first observability + multimodal capabilities — write once, run across providers and deployment modes.
 
+**What's new in 0.15.0** ([CHANGELOG](CHANGELOG.md#0150---2026-11-29)): a failure never turns an automation off, and one
+that stopped on an error comes back by itself; automations read like a chat and are edited with one shared form in
+Observer and the Assistant; on the computer that runs the gateway, `abstractcode` works with nothing to set up, and
+"Open in Terminal" opens as the person signed in; the gateway remembers its workflow folder, set with the optional
+`serve --flows-dir` (the `ABSTRACTGATEWAY_FLOWS_DIR` variable is no longer read). Two runs of the same workflow no
+longer mix their values, a shell command reports a failing pipeline stage, and the console shows a loading ring on
+every tab. Pins AbstractGateway 0.26.0, AbstractCore 2.41.0, AbstractRuntime 0.22.1, AbstractAgent 0.7.0,
+AbstractAssistant 0.20.0, AbstractVision 0.3.39, Observer 0.14.0 and AbstractCode 0.16.0.
+
 **What's new in 0.14.5** ([CHANGELOG](CHANGELOG.md#0145---2026-11-25)): on Windows, Update works from the gateway's tray,
 its web and terminal consoles and `abstractgateway update` (AbstractGateway 0.24.1): the installer runs in its own PowerShell
 window, stops the gateway, updates everything and starts it again. An install older than 0.14.5 still updates once with the
@@ -192,7 +201,7 @@ abstractgateway update --check          # what the next upgrade changes; `abstra
 ```
 
 Container images are published for the gateway and the AbstractCore server:
-`ghcr.io/lpalbou/abstractgateway:0.24.1` and `ghcr.io/lpalbou/abstractcore-server:2.39.0`.
+`ghcr.io/lpalbou/abstractgateway:0.26.0` and `ghcr.io/lpalbou/abstractcore-server:2.41.0`.
 
 For artifact and runtime-resource investigation, see
 [Runtime artifacts and retrieval](docs/guide/runtime-artifacts.md).
@@ -347,7 +356,7 @@ pip install "abstractframework[gpu]"
 | Apple | `pip install "abstractframework[apple]"` | macOS 14+ on Apple Silicon | 3.10–3.13 (F5-TTS voice cloning needs 3.11+) |
 | GPU | `pip install "abstractframework[gpu]"` | Linux with a CUDA or ROCm GPU; on Windows, use the one-line installer (a plain pip install gets PyPI's CPU-only PyTorch and no llama.cpp) | 3.10–3.13 (F5-TTS voice cloning needs 3.11+) |
 
-### Release matrix (abstractframework 0.14.5)
+### Release matrix (abstractframework 0.15.0)
 
 The Python meta-package pins its component distributions with `==`. Browser apps and
 shared npm libraries are listed separately; only apps are launchable. Rust tools retain
@@ -355,28 +364,28 @@ the dependency versions in their published lockfiles.
 
 | Registry | Package | Version |
 |---|---|---|
-| PyPI | `abstractcore` | 2.39.0 |
-| PyPI | `AbstractRuntime` | 0.21.0 |
-| PyPI | `abstractagent` | 0.6.1 |
-| PyPI | `abstractgateway` | 0.24.1 |
+| PyPI | `abstractcore` | 2.41.0 |
+| PyPI | `AbstractRuntime` | 0.22.1 |
+| PyPI | `abstractagent` | 0.7.0 |
+| PyPI | `abstractgateway` | 0.26.0 |
 | PyPI | `abstractskill` | 0.3.13 |
 | PyPI | `AbstractMemory` | 0.5.2 |
 | PyPI | `abstractsemantics` | 0.0.5 |
 | PyPI | `abstractvoice` | 0.21.1 |
-| PyPI | `abstractvision` | 0.3.36 |
+| PyPI | `abstractvision` | 0.3.39 |
 | PyPI | `abstractmusic` | 0.1.17 |
 | PyPI | `abstract3d` | 0.3.2 |
-| PyPI | `abstractassistant` | 0.19.1 |
+| PyPI | `abstractassistant` | 0.20.0 |
 | PyPI | `abstractcamera` | 0.2.1 |
 | PyPI | `abstractavatar` | 0.2.0 |
 | PyPI | `abstractnote` | 0.3.1 |
 | npm app | `@abstractframework/flow` | 0.14.2 |
 | npm app | `@abstractframework/code` | 0.16.4 |
-| npm app | `@abstractframework/observer` | 0.13.1 |
+| npm app | `@abstractframework/observer` | 0.14.0 |
 | npm app | `@abstractframework/continuum` | 0.8.1 |
 | npm app | `@abstractframework/entity` | 0.12.2 |
 | npm app | `@abstractframework/note` | 0.3.1 |
-| npm app | `@abstractframework/assistant` | 0.2.2 |
+| npm app | `@abstractframework/assistant` | 0.3.0 |
 | npm library | `@abstractframework/app-server` | 0.1.13 |
 | npm library | `@abstractframework/ui-kit` | 0.9.30 |
 | npm library | `@abstractframework/panel-chat` | 0.9.15 |
@@ -386,7 +395,7 @@ the dependency versions in their published lockfiles.
 | npm library | `@abstractframework/monitor-memory` | 0.1.10 |
 | crates.io | `abstractgateway-console` | 0.18.1 |
 | crates.io | `abstractcore-console` | 0.8.1 |
-| crates.io | `abstractcode` | 0.15.0 |
+| crates.io | `abstractcode` | 0.16.0 |
 | crates.io | `abstracttui` | 0.10.0 |
 | crates.io | `abstractavatar` | 0.2.0 |
 | crates.io | `abstracttui-graph` | 0.9.0 |
