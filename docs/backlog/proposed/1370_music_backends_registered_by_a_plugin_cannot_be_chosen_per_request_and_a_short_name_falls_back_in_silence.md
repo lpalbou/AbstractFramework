@@ -101,6 +101,19 @@ Reproduction scripts, in the AbstractMusic checkout (discovery and routing only,
   preparing a patch against AbstractCore `origin/main` (to be at
   `abstractmusic/untracked/minimax-music3/lead/core/abstractcore-music-backend-selection.patch`); how it is
   applied (after pull request #58, or on a branch) is the operator's decision.
+- State of that patch as reported by the AbstractMusic session later the same day (not read or run here; not
+  yet adversarially reviewed; no real model was run): one patch file at the path above, against `f5cf410f`, with
+  tests, a changelog fragment and the docs. It is wider than this item: a stated backend preference that selects
+  nothing raises for EVERY capability (voice, audio, vision, music, scene3d, camera), naming the preference, its
+  source and the registered ids; music and scene3d selectors resolve against the registered backends. Two things
+  to check before it is applied: it touches `server/audio_endpoints.py` and two import lines of `server/app.py`,
+  which pull request #58 also changes; and AbstractRuntime's discovery, which reads the backend preferences from
+  its settings, will then raise on a misspelled value where it used another backend. The same session lists six
+  other silent substitutions in the capability routing that the patch does NOT fix (discovery filters dropped
+  when a plugin method lacks the parameter; the voice catalog dropping `provider` and `model`; a failed request
+  core answered from an unpinned registry; path against body precedence in the speech, transcription and scene3d
+  routes; a setting overridden by a configured route with only a log line): each needs its own item once read
+  in the code.
 
 - Cross-session message from the AbstractMusic session, 2026-12-02 (finding, then the corrected facts: selectable
   per host instance with the full backend id, not selectable per request; the short name falls back in silence).
