@@ -92,6 +92,7 @@ The full component diagram, with memory, semantics and the consoles, is in
 | **[FAQ](faq.md)** | Common questions, comparisons, limits |
 | **[Troubleshooting](troubleshooting.md)** | Symptoms, checks and fixes: installer blocked by macOS, sign-in links, ports, network access, providers |
 | **[API](api.md)** | The `abstractframework` meta-package API (pins, helpers, re-exports, `doctor`, `manifest`) |
+| **[Versions in this release](versions.md)** | Every package, browser app, npm library and terminal tool the current release installs, with its exact version |
 | **[Runtime artifacts and retrieval](guide/runtime-artifacts.md)** | Runtime, Gateway, Observer, ledger, and KG responsibility map for artifact/retrieval work |
 | **[Shipped workflows](https://github.com/lpalbou/AbstractGateway/blob/main/docs/shipped-workflows.md)** | The workflows a packaged Gateway serves out of the box — coder, deep research, co-scientist — and how to run them |
 
