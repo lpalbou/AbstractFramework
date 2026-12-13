@@ -173,9 +173,8 @@ Most runtime behavior lives in the individual package repos (AbstractCore/Runtim
 AbstractCode is a Rust terminal client (`cargo install abstractcode`) plus a browser client (served by the gateway at `/apps/code/`, or `npx @abstractframework/code --gateway-url <url>`); both need a running gateway and both manage automations.
 
 Quick commands:
-- Mac installer: download `https://github.com/lpalbou/AbstractFramework/releases/latest/download/AbstractFramework-Installer.pkg` and double-click it; the package is not signed with an Apple Developer ID, so the first time allow it with Open Anyway in System Settings > Privacy & Security; it runs `install.sh --interactive` in Terminal. Remove with `Uninstall AbstractFramework.command` or `curl -LsSf https://raw.githubusercontent.com/lpalbou/AbstractFramework/main/scripts/uninstall.sh | sh`
 - One-line install (gateway + console, no admin, no system Python): `curl -LsSf https://raw.githubusercontent.com/lpalbou/AbstractFramework/main/scripts/install.sh | sh` (Windows: `powershell -ExecutionPolicy ByPass -c "irm https://raw.githubusercontent.com/lpalbou/AbstractFramework/main/scripts/install.ps1 | iex"`); installs uv + Python 3.12 + the pinned gateway (with local voice) as a uv tool, asks whether to start at login whenever a terminal exists (Enter = yes; no terminal or no answer within `--ask-wait` = off on a first install, kept on a re-run; the summary says how to turn it on), starts it on 127.0.0.1:8080, writes the local gateway pointer `~/.abstractframework/gateway.json` for this install (address only; `serve` keeps it current under its ownership rule) and opens `/console` through a one-time claim link; browser apps open through the gateway at `/apps/<app>/`; `--print` dry run, `--uninstall` to remove
-- Upgrade: run the same install line again (the latest AbstractFramework release; profile, port, start at login, data and apps kept; Mac package: install the latest .pkg again); add `sh -s -- --pin latest` (Windows `-Pin latest`) for the newest gateway on PyPI; `uv tool upgrade abstractgateway` does not upgrade an installer install (it keeps the exact pinned version); apps: console Apps page or `abstractgateway apps update <app>`; right after a release, when a PyPI mirror does not list or serve a pinned version yet, the installer retries the same full install (15/30/60/120 s waits, 8 attempts, about 10 minutes) and never installs less; see docs/install.md#upgrade
+- Upgrade: run the same install line again (the latest AbstractFramework release; profile, port, start at login, data and apps kept); add `sh -s -- --pin latest` (Windows `-Pin latest`) for the newest gateway on PyPI; `uv tool upgrade abstractgateway` does not upgrade an installer install (it keeps the exact pinned version); apps: console Apps page or `abstractgateway apps update <app>`; right after a release, when a PyPI mirror does not list or serve a pinned version yet, the installer retries the same full install (15/30/60/120 s waits, 8 attempts, about 10 minutes) and never installs less; see docs/install.md#upgrade
 - Network exposure: the gateway listens on this computer only (`localhost`) until you run `abstractgateway network set lan|internet` (or use the console / menu-bar icon); `service install` takes `--port`, and the login item runs plain `serve` so the Network setting applies
 - Start either entry point and open the printed one-time link: `abstractcore serve` (http://127.0.0.1:8000/console#claim=…) or `abstractgateway serve` (http://127.0.0.1:8080/console#claim=…); both consoles have Models (catalog + fit verdict, download, delete) and Engines (detect, install) tabs, mirrored by `abstractcore models|engines` and `abstractgateway models|engines`
 - Install pinned stack: `pip install abstractframework`
@@ -306,7 +305,7 @@ Notes for LLMs working in this repo:
 
 - [README.md](README.md): What AbstractFramework is, the one-line install, what you can do with it, the apps, and where to read more.
 - [docs/README.md](docs/README.md): Docs index for this repo.
-- [docs/install.md](docs/install.md): Mac installer (with the one-time Open Anyway step), one-line bootstrap (install.sh / install.ps1: what it does, options, CLI equivalents, run at login, Network setting, uninstall), upgrade (PyPI/crates.io index lag and network failures run the same full install again, then stop with exit 1 and the command to re-run; a port changed in a console is kept; anything left out, e.g. local voice on a system without its wheels, is said in red), terminal console and AbstractCode's terminal client built by default (`--no-console`, `--no-code-cli`), the commands you get (every command on PATH with what it does: `abstractgateway-config` is the gateway's admin command; all of AbstractCore's commands, its apps `summarizer`/`extractor`/`judge`/`intent`/`deepsearch` included, and the voice, vision and music commands, unless `--no-core-cli`; a package whose name is taken is left out), signing `abstractcode` in (`abstractcode login --token <admin token>` once, or, on the gateway's computer with AbstractGateway 0.25.0 and the matching AbstractCode, plain `abstractcode`, which signs in by itself), headless or remote machine setup (the start-at-login question and the console offer over SSH, the terminal console with `--gateway-url` and `--token`, its Network screen `N`, one SSH tunnel for the console and every app at `/apps/<app>/`), the local gateway pointer, Light / Apple / GPU chooser, GPU on Linux and Windows (NVIDIA; GPU voices: AbstractVoice's `onnx-cuda` extra gives Supertonic and Piper ONNX Runtime's CUDA build, checked and rewritten once when the CPU build won; measured install and per-capability timings on a Quadro RTX 5000; speech input set in the fresh setup and `av<19`, sequential CPU offload next to a loaded text model, loaded image models reused), right after a release (the index-lag and network retry), generated manifest contract.
+- [docs/install.md](docs/install.md): One-line bootstrap (install.sh / install.ps1: what it does, options, CLI equivalents, run at login, Network setting, uninstall), upgrade (PyPI/crates.io index lag and network failures run the same full install again, then stop with exit 1 and the command to re-run; a port changed in a console is kept; anything left out, e.g. local voice on a system without its wheels, is said in red), terminal console and AbstractCode's terminal client built by default (`--no-console`, `--no-code-cli`), the commands you get (every command on PATH with what it does: `abstractgateway-config` is the gateway's admin command; all of AbstractCore's commands, its apps `summarizer`/`extractor`/`judge`/`intent`/`deepsearch` included, and the voice, vision and music commands, unless `--no-core-cli`; a package whose name is taken is left out), signing `abstractcode` in (`abstractcode login --token <admin token>` once, or, on the gateway's computer with AbstractGateway 0.25.0 and the matching AbstractCode, plain `abstractcode`, which signs in by itself), headless or remote machine setup (the start-at-login question and the console offer over SSH, the terminal console with `--gateway-url` and `--token`, its Network screen `N`, one SSH tunnel for the console and every app at `/apps/<app>/`), the local gateway pointer, Light / Apple / GPU chooser, GPU on Linux and Windows (NVIDIA; GPU voices: AbstractVoice's `onnx-cuda` extra gives Supertonic and Piper ONNX Runtime's CUDA build, checked and rewritten once when the CPU build won; measured install and per-capability timings on a Quadro RTX 5000; speech input set in the fresh setup and `av<19`, sequential CPU offload next to a loaded text model, loaded image models reused), right after a release (the index-lag and network retry), generated manifest contract.
 - [docs/installers/README.md](docs/installers/README.md): Install design: script bootstrap + gateway console (strategy, per-OS journeys, components, OS security/sudo/UAC/execution policy, manifest, operations).
 - [docs/deploy-linux.md](docs/deploy-linux.md): A fresh Linux server, copy-paste: NVIDIA driver (`ubuntu-drivers-common` first on cloud images), the one-line install, the gateway as a systemd user service with `sudo loginctl enable-linger` (without it the service stops at SSH logout and does not start at boot), sign-in through an SSH tunnel, a first GGUF model on llama.cpp (not LM Studio), the default voice download (`abstractgateway models download supertonic supertonic-3`), apps, uninstall, a second gateway on the same host (`--instance NAME --port N`: its own tool dir, data dir, AbstractCore config, app ports, `abstractgateway-NAME.service` and Funnel https port), FAQ.
 - [docs/getting-started.md](docs/getting-started.md): Practical entry paths (core, runtime, gateway, UIs, bundles).
@@ -1716,7 +1715,7 @@ The full component diagram, with memory, semantics and the consoles, is in
 
 | Page | What it covers |
 |---|---|
-| **[Install](install.md)** | Mac installer, one-line install (`install.sh` / `install.ps1`), start at login, headless or remote install, the local gateway pointer, options, Network setting and uninstall; Light / Apple / GPU chooser, `abstractframework doctor`, installer manifest contract |
+| **[Install](install.md)** | One-line install (`install.sh` / `install.ps1`), start at login, headless or remote install, the local gateway pointer, options, Network setting and uninstall; Light / Apple / GPU chooser, `abstractframework doctor`, installer manifest contract |
 | **[Deploy on a Linux server](deploy-linux.md)** | A fresh Linux server, copy-paste: NVIDIA driver, the one-line install, the gateway as a systemd user service (linger), sign-in through an SSH tunnel, a first GGUF model, apps, uninstall, FAQ |
 | **[Getting Started](getting-started.md)** | The two entry points + first end-to-end run |
 | **[Agent sessions](agent-sessions.md)** | What every client shares when it chats with an agent: the gateway's default agent workflow, the conversation workspace and its built-in protection, skills, live replies, opening the Assistant signed in |
@@ -1828,10 +1827,6 @@ This guide helps you build a correct mental model quickly, then run something en
 
 ## Install
 
-- **Mac, no Terminal:** download and double-click
-  [AbstractFramework-Installer.pkg](https://github.com/lpalbou/AbstractFramework/releases/latest/download/AbstractFramework-Installer.pkg).
-  The first time, allow it with **Open Anyway** in **System Settings > Privacy & Security**: the
-  package is not signed with an Apple Developer ID (see [Install](install.md#install-on-a-mac)).
 - **macOS / Linux, one line** in Terminal:
 
   ```bash
@@ -3740,69 +3735,48 @@ AbstractGateway is architecturally closer to these systems, but specialized for 
 # Install AbstractFramework
 
 Most people want AbstractFramework running on their own computer with nothing to set up by hand.
-That is what the installer does: one download or one line, no admin password, and at the end
+That is what the installer does: one line to paste, no admin password, and at the end
 AbstractFramework opens in your web browser, already signed in. Developers who want the Python
 libraries in their own environment go to [Install the Python framework](#install-the-python-framework-developers).
 
-## Install on a Mac
+## Install on macOS or Linux
 
-You need a Mac with macOS 13 or later (Apple Silicon gets the fast local engines; they need
-macOS 14), an internet connection, and free disk space before models: the installer warns below
+Open Terminal, paste this line and press Return:
+
+```bash
+curl -LsSf https://abstractframework.ai/install.sh | sh
+```
+
+You need macOS 13 or later (Apple Silicon gets the fast local engines; they need macOS 14) or a
+recent Linux, an internet connection, and free disk space before models: the installer warns below
 8 GB on Apple Silicon (the `apple` profile) and 1.5 GB on an Intel Mac (`light`), plus 0.3 GB with
 `--with-apps` and 0.7 GB when it installs Rust for the terminal console, and stops below 1 GB.
 
-1. **Download** [AbstractFramework-Installer.pkg](https://github.com/lpalbou/AbstractFramework/releases/latest/download/AbstractFramework-Installer.pkg)
-   (attached to every [GitHub release](https://github.com/lpalbou/AbstractFramework/releases)).
-2. **Allow it once.** The package is not signed with an Apple Developer ID, so the first
-   double-click shows a warning that macOS cannot verify the installer (*"… Not Opened"*, *"Apple
-   could not verify …"* or *"… from an unidentified developer"*, depending on your macOS version).
-   Close the warning (**Done** or **OK**), open **System Settings > Privacy & Security**, scroll
-   down to **Security**, click **Open Anyway** next to the installer's name, and confirm (macOS may
-   ask for your login password or Touch ID). This is the standard macOS step for software from
-   outside the App Store; you do it once per download.
-3. **Install.** The macOS Installer opens. Click **Continue**, then **Install**. It installs for you
-   only, so the Installer does not ask for your password.
-4. **A Terminal window opens** and shows each step as it happens. It asks one question:
+1. **The installer shows each step** as it happens. It asks one question:
 
    ```
    ? Start AbstractFramework automatically when you log in? (a per-user login item, no admin; the uninstaller removes it) [Y/n] (Enter = yes)
    ```
 
    Press **Return** for yes (recommended: it is then always there when you need it), or type `n`.
-   You can change it later with the **Start at login** switch in the console.
-5. **Wait** 2 to 15 minutes, depending on your connection. The last lines say
+   With no answer within 25 seconds it leaves start at login off, so an unattended run never
+   waits. You can change it later with the **Start at login** switch in the console.
+2. **Wait** 2 to 15 minutes, depending on your connection. The last lines say
    `AbstractFramework is ready.` and your browser opens AbstractFramework.
-6. **In the browser**, the first-run guide helps you pick an engine (it detects what this Mac can
-   run and installs it with one click) and a model that fits your Mac. You can close the Terminal
+3. **In the browser**, the first-run guide helps you pick an engine (it detects what this computer
+   can run and installs it with one click) and a model that fits it. You can close the Terminal
    window.
 
-Afterwards, AbstractFramework is at `http://127.0.0.1:8080/console` (bookmark it), and its icon in
-the menu bar opens it and shows its status.
+Afterwards, AbstractFramework is at `http://127.0.0.1:8080/console` (bookmark it), and on a Mac its
+icon in the menu bar opens it and shows its status.
 
-What it puts on your Mac, all inside your home folder: uv and a private Python 3.12 in
+What it puts on a Mac, all inside your home folder: uv and a private Python 3.12 in
 `~/.local`, the AbstractFramework gateway (about 2.4 GB on Apple Silicon, with the MLX engines),
 uv's download cache (about 2.4 GB, reused by upgrades), your data in
 `~/Library/Application Support/AbstractGateway`, and, if you said yes, a login item
 (`~/Library/LaunchAgents/ai.abstractframework.gateway.plist`). Models you download later come on
-top.
-
-The package also leaves two double-clickable files in
-`~/Library/Application Support/AbstractFramework/Installer`: **Install AbstractFramework.command**
-(double-click it again to upgrade or repair: it runs the latest installer) and
-**Uninstall AbstractFramework.command**. See [Upgrade](#upgrade).
-
-### Or: paste one line in Terminal
-
-On macOS and Linux, open Terminal, paste this line and press Return:
-
-```bash
-curl -LsSf https://abstractframework.ai/install.sh | sh
-```
-
-It asks the same start-at-login question in your terminal: press Return for yes or type `n`. With
-no answer within 25 seconds it leaves start at login off, so an unattended run never waits.
-Everything else is the same as the Mac package above. On Linux the login item is a `systemd --user`
-service and the data lives in `~/.local/share/abstractgateway`.
+top. On Linux the login item is a `systemd --user` service and the data lives in
+`~/.local/share/abstractgateway`.
 
 Run from a script, a provisioning tool or CI (no terminal to ask on), the installer asks nothing:
 start at login stays off on a first install (a re-run keeps what you chose before), and the summary
@@ -3862,7 +3836,7 @@ with your account's own file access, for a gateway you start yourself.
 
 The installer stops at the first problem, says what happened in plain words, and says what to do.
 It never leaves a half-finished install behind that a second run cannot fix: after fixing the
-cause, run it again (double-click the installer again, or paste the line again) and it continues
+cause, run it again (paste the line again) and it continues
 where it stopped.
 
 | What you see | What to do |
@@ -3976,13 +3950,6 @@ On Windows:
 ```powershell
 powershell -ExecutionPolicy ByPass -c "irm https://abstractframework.ai/install.ps1 | iex"
 ```
-
-On a Mac without Terminal, double-click **Install AbstractFramework.command** in
-`~/Library/Application Support/AbstractFramework/Installer` again. It downloads and runs the latest
-`install.sh`, the script of the one line, so it upgrades the same way. When GitHub cannot be
-reached, it runs the copy of the installer it came with and says so. Installing the latest
-[AbstractFramework-Installer.pkg](https://github.com/lpalbou/AbstractFramework/releases/latest/download/AbstractFramework-Installer.pkg)
-again does the same.
 
 The line always runs the installer of the latest AbstractFramework release. It:
 
@@ -4227,8 +4194,7 @@ The web console shows the running gateway's version under **Resources > Gateway 
 
 ## Remove AbstractFramework
 
-Double-click **Uninstall AbstractFramework.command** (in
-`~/Library/Application Support/AbstractFramework/Installer` after a package install), or paste:
+On macOS or Linux, paste this line in Terminal:
 
 ```bash
 curl -LsSf https://abstractframework.ai/uninstall.sh | sh
@@ -4281,7 +4247,7 @@ contains it are always refused (exit 2, nothing changed).
 
 ## Advanced: what the installer does
 
-The Mac package, the `.command` files and the one line all run the same script,
+The one line runs one script,
 [`scripts/install.sh`](../scripts/install.sh) (Windows: `scripts/install.ps1`):
 
 1. Checks the machine (OS, CPU, macOS 14+ for Apple Silicon, Rosetta, NVIDIA/ROCm, the folders it
@@ -4293,8 +4259,7 @@ The Mac package, the `.command` files and the one line all run the same script,
 2. Asks whether to start at login, whenever a person is at a terminal (`/dev/tty`, so it also works
    through `curl | sh`). Enter = yes on a first install and the previous choice on a re-run; no
    answer within `--ask-wait` seconds (default 25) keeps the previous choice, or leaves it off on a
-   first install. The double-click installers pass `--interactive`, which waits for the answer
-   without a time limit. With no terminal (automation) or `--yes` nothing is asked: a re-run keeps
+   first install. `--interactive` waits for the answer without a time limit. With no terminal (automation) or `--yes` nothing is asked: a re-run keeps
    the previous choice (the login item's own state, so a change made with a console's **Start at
    login** switch counts), a first install leaves it off.
 3. Installs [uv](https://docs.astral.sh/uv/) when it is missing, then Python 3.12 through uv.
@@ -4572,7 +4537,7 @@ models (above), for Ollama, LM Studio or other endpoint engines, or for cloud pr
 | `--with-wheel PATH` (repeatable) | (not yet) | Install a local wheel of a framework package (abstractcore, AbstractRuntime, ...) into the gateway's tool in place of its release pin, for this run only (env twin `AF_LOCAL_WHEEL`; a same-version wheel is reinstalled; the next run without it installs the release versions again): the wheel goes through `uv tool install --with` and its package leaves `uv-constraints.txt`, so the tool's receipt and a later `uv tool upgrade` keep it. The gateway itself is `--from`; abstractvoice is refused (it installs with its extras) |
 | `--manifest PATH` | `-Manifest` | Read the gateway pin from this `install-manifest.json` |
 | `--data-dir DIR` | `-DataDir` | Gateway data directory |
-| `--interactive` | — | Wait for every answer without a time limit, and also ask whether to build the terminal console (and, with `--uninstall`, whether to delete data and uv); the double-click installers pass it |
+| `--interactive` | — | Wait for every answer without a time limit, and also ask whether to build the terminal console (and, with `--uninstall`, whether to delete data and uv) |
 | `-y`, `--yes` | — | Ask nothing, not even start at login (a first install leaves it off; a re-run keeps the previous choice) |
 | `--print` | `-Print` (or `-WhatIf`) | Show the plan and every command; change nothing |
 | `--print-versions` | `-PrintVersions` | Print the AbstractFramework release, the pinned gateway, its libraries, the npm apps and the crates, then exit |
@@ -5014,9 +4979,7 @@ experimental). The AbstractCore OpenAI-compatible server is also published as
 
 ## How installs are designed
 
-The scripts and the gateway console are the install experience on every OS. On macOS the
-double-click artefacts (a payload-free `.pkg` and two `.command` files) only launch the same
-script in Terminal; they add no install logic of their own. Design, security model and per-OS
+The scripts and the gateway console are the install experience on every OS. Design, security model and per-OS
 behavior are in [docs/installers](installers/README.md).
 
 ## Generated install manifest
@@ -6565,14 +6528,6 @@ ui-kit).
 
 One of the three ways to install the pinned Python stack: **Light** (`pip install abstractframework`, remote/endpoint inference only), **Apple** (`abstractframework[apple]`, adds MLX/Metal engines on macOS 14+) and **GPU** (`abstractframework[gpu]`, adds CUDA/ROCm engines). See [Install](install.md).
 
-### Mac installer
-
-`AbstractFramework-Installer.pkg`, attached to each GitHub release. A payload-free package that
-copies **Install AbstractFramework.command** and **Uninstall AbstractFramework.command** to
-`~/Library/Application Support/AbstractFramework/Installer` and runs the bootstrap script in
-Terminal. It is not signed with an Apple Developer ID, so macOS asks you to allow it once
-(**Open Anyway**). See [Install on a Mac](install.md#install-on-a-mac).
-
 ### Bootstrap script
 
 The one-line installer (`scripts/install.sh` for macOS and Linux, `scripts/install.ps1` for Windows). It installs uv, Python 3.12 and the pinned gateway as a uv tool, registers and starts it, and opens the console with a claim link. See [Install](install.md#advanced-what-the-installer-does).
@@ -6628,7 +6583,7 @@ No.
 
 | Goal | Install |
 |---|---|
-| A running gateway + web console, no Python setup | the installer (a Mac package, or one line) in [Install](install.md) |
+| A running gateway + web console, no Python setup | the one-line installer in [Install](install.md) |
 | Smallest useful (LLM SDK only) | `pip install abstractcore` (every remote provider); `abstractcore[apple]` or `abstractcore[gpu]` add the local engines |
 | Gateway-first deployment | `pip install abstractgateway` |
 | Everything at compatible versions | `pip install abstractframework` |
@@ -6877,13 +6832,6 @@ If you care about auditability and long-lived workflows, back up the gateway dat
 
 ## Installing with the one-line script
 
-### Why does macOS ask me to allow the installer?
-
-`AbstractFramework-Installer.pkg` is not signed with an Apple Developer ID, so macOS blocks the
-first double-click. Open **System Settings > Privacy & Security** and click **Open Anyway** next to
-the installer's name, once per download. The one-line install in Terminal does not show this
-step. See [Install on a Mac](install.md#install-on-a-mac).
-
 ### Can other devices on my network use the gateway?
 
 Yes, when you choose it. The gateway listens on this computer only until you change its Network
@@ -7052,16 +7000,6 @@ Logs:
 
 ## Installing
 
-### macOS will not open `AbstractFramework-Installer.pkg`
-
-- **Cause**: the package is not signed with an Apple Developer ID, so Gatekeeper blocks the first
-  double-click of a downloaded copy.
-- **Fix**: close the warning, open **System Settings > Privacy & Security**, click **Open Anyway**
-  next to the installer's name, and confirm. The **Open Anyway** button appears after you have
-  tried to open the file once.
-- **Alternative**: paste the one-line install in Terminal; it is not subject to this step.
-- **Verify**: the macOS Installer opens and then a Terminal window shows the install steps.
-
 ### The installer stopped with a message
 
 Every stop names its cause and the next step. The full list of messages and what to do is the
@@ -7085,7 +7023,7 @@ run the installer again: it continues where it stopped.
 
 - **Cause**: something tried to compile a package. The installer itself uses prebuilt wheels only.
 - **Fix**: cancel the prompt, fetch the script again with the one-liner in
-  [Install](install.md#or-paste-one-line-in-terminal), and re-run it.
+  [Install](install.md#install-on-macos-or-linux), and re-run it.
 - You need a compiler only for `--full` ([Compiled extras](install.md#compiled-extras)) or for a
   plain `pip install` of the `apple` / `gpu` profiles.
 
@@ -10036,7 +9974,9 @@ These flows describe exactly what the bootstrap scripts do. Commands are in
 
 ## First install on macOS
 
-With the Mac installer, the user downloads `AbstractFramework-Installer.pkg`, allows it once in
+The published path is the one-line install in Terminal. A double-click package is designed but
+not published while it cannot be signed (see [release-and-manifest.md](release-and-manifest.md#release-assets)).
+With that package, the user downloads `AbstractFramework-Installer.pkg`, allows it once in
 **System Settings > Privacy & Security** (**Open Anyway**: the package is not signed with an Apple
 Developer ID), and clicks through the macOS Installer. Its postinstall copies the two `.command`
 files to `~/Library/Application Support/AbstractFramework/Installer` and opens

@@ -28,7 +28,7 @@ No.
 
 | Goal | Install |
 |---|---|
-| A running gateway + web console, no Python setup | the installer (a Mac package, or one line) in [Install](install.md) |
+| A running gateway + web console, no Python setup | the one-line installer in [Install](install.md) |
 | Smallest useful (LLM SDK only) | `pip install abstractcore` (every remote provider); `abstractcore[apple]` or `abstractcore[gpu]` add the local engines |
 | Gateway-first deployment | `pip install abstractgateway` |
 | Everything at compatible versions | `pip install abstractframework` |
@@ -276,13 +276,6 @@ If you care about auditability and long-lived workflows, back up the gateway dat
 ---
 
 ## Installing with the one-line script
-
-### Why does macOS ask me to allow the installer?
-
-`AbstractFramework-Installer.pkg` is not signed with an Apple Developer ID, so macOS blocks the
-first double-click. Open **System Settings > Privacy & Security** and click **Open Anyway** next to
-the installer's name, once per download. The one-line install in Terminal does not show this
-step. See [Install on a Mac](install.md#install-on-a-mac).
 
 ### Can other devices on my network use the gateway?
 
