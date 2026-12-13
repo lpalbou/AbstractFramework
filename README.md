@@ -141,8 +141,9 @@ repository, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## What's new
 
-The current release is **0.15.0**. See the [changelog](CHANGELOG.md#0150---2026-11-29) for what
-changed in each release.
+The current release is **0.16.0**: a page with many automations loads in a fraction of a second, the apps
+wait until they are ready after an update, and the gateway starts answering sooner after a restart.
+See the [changelog](CHANGELOG.md#0160---2026-12-13) for what changed in each release.
 
 ## For AI agents
 

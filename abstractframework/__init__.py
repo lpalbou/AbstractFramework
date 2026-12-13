@@ -17,21 +17,21 @@ from typing import TYPE_CHECKING, Any
 if TYPE_CHECKING:
     from abstractcore import GenerateResponse as GenerateResponse, create_llm as create_llm
 
-__version__ = "0.15.0"
+__version__ = "0.16.0"
 __author__ = "Laurent-Philippe Albou"
 __license__ = "MIT"
 
 RELEASE_VERSIONS: dict[str, str] = {
-    "abstractcore": "2.41.0",
-    "abstractruntime": "0.22.1",
+    "abstractcore": "2.43.2",
+    "abstractruntime": "0.26.0",
     "abstractagent": "0.7.0",
-    "abstractgateway": "0.26.0",
+    "abstractgateway": "0.30.0",
     "abstractskill": "0.3.13",
     "abstractmemory": "0.5.2",
     "abstractsemantics": "0.0.5",
     "abstractvoice": "0.21.1",
-    "abstractvision": "0.3.39",
-    "abstractmusic": "0.1.17",
+    "abstractvision": "0.3.40",
+    "abstractmusic": "0.3.0",
     "abstract3d": "0.3.2",
     "abstractassistant": "0.20.0",
     "abstractcamera": "0.2.1",
@@ -58,9 +58,9 @@ PACKAGE_DISTRIBUTIONS: dict[str, str] = {
 }
 
 NPM_RELEASE_VERSIONS: dict[str, str] = {
-    "@abstractframework/flow": "0.14.2",
-    "@abstractframework/code": "0.16.4",
-    "@abstractframework/observer": "0.14.0",
+    "@abstractframework/flow": "0.14.3",
+    "@abstractframework/code": "0.17.2",
+    "@abstractframework/observer": "0.14.1",
     "@abstractframework/continuum": "0.8.1",
     "@abstractframework/entity": "0.12.2",
     "@abstractframework/note": "0.3.1",
@@ -70,8 +70,8 @@ NPM_RELEASE_VERSIONS: dict[str, str] = {
 # Shared npm libraries are recorded separately from launchable browser apps.
 NPM_LIBRARY_RELEASE_VERSIONS: dict[str, str] = {
     "@abstractframework/app-server": "0.1.13",
-    "@abstractframework/ui-kit": "0.9.30",
-    "@abstractframework/panel-chat": "0.9.15",
+    "@abstractframework/ui-kit": "0.9.31",
+    "@abstractframework/panel-chat": "0.9.16",
     "@abstractframework/monitor-active-memory": "0.2.2",
     "@abstractframework/monitor-flow": "0.1.10",
     "@abstractframework/monitor-gpu": "0.1.10",
