@@ -5,7 +5,9 @@ These flows describe exactly what the bootstrap scripts do. Commands are in
 
 ## First install on macOS
 
-With the Mac installer, the user downloads `AbstractFramework-Installer.pkg`, allows it once in
+The published path is the one-line install in Terminal. A double-click package is designed but
+not published while it cannot be signed (see [release-and-manifest.md](release-and-manifest.md#release-assets)).
+With that package, the user downloads `AbstractFramework-Installer.pkg`, allows it once in
 **System Settings > Privacy & Security** (**Open Anyway**: the package is not signed with an Apple
 Developer ID), and clicks through the macOS Installer. Its postinstall copies the two `.command`
 files to `~/Library/Application Support/AbstractFramework/Installer` and opens

@@ -414,14 +414,6 @@ ui-kit).
 
 One of the three ways to install the pinned Python stack: **Light** (`pip install abstractframework`, remote/endpoint inference only), **Apple** (`abstractframework[apple]`, adds MLX/Metal engines on macOS 14+) and **GPU** (`abstractframework[gpu]`, adds CUDA/ROCm engines). See [Install](install.md).
 
-### Mac installer
-
-`AbstractFramework-Installer.pkg`, attached to each GitHub release. A payload-free package that
-copies **Install AbstractFramework.command** and **Uninstall AbstractFramework.command** to
-`~/Library/Application Support/AbstractFramework/Installer` and runs the bootstrap script in
-Terminal. It is not signed with an Apple Developer ID, so macOS asks you to allow it once
-(**Open Anyway**). See [Install on a Mac](install.md#install-on-a-mac).
-
 ### Bootstrap script
 
 The one-line installer (`scripts/install.sh` for macOS and Linux, `scripts/install.ps1` for Windows). It installs uv, Python 3.12 and the pinned gateway as a uv tool, registers and starts it, and opens the console with a claim link. See [Install](install.md#advanced-what-the-installer-does).
