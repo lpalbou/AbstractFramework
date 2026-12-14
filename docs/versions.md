@@ -1,6 +1,6 @@
 # Versions in this release
 
-`abstractframework` 0.16.0 installs the packages below at exactly these versions. Use this page to
+`abstractframework` 0.17.0 installs the packages below at exactly these versions. Use this page to
 check what a release contains, or to match an app or terminal tool to the release you run.
 
 - To see what is installed on your machine, run `abstractframework doctor`
@@ -17,7 +17,7 @@ the dependency versions in their published lockfiles.
 | PyPI | `abstractcore` | 2.43.2 |
 | PyPI | `AbstractRuntime` | 0.26.0 |
 | PyPI | `abstractagent` | 0.7.0 |
-| PyPI | `abstractgateway` | 0.30.0 |
+| PyPI | `abstractgateway` | 0.30.1 |
 | PyPI | `abstractskill` | 0.3.13 |
 | PyPI | `AbstractMemory` | 0.5.2 |
 | PyPI | `abstractsemantics` | 0.0.5 |
@@ -25,27 +25,27 @@ the dependency versions in their published lockfiles.
 | PyPI | `abstractvision` | 0.3.40 |
 | PyPI | `abstractmusic` | 0.3.0 |
 | PyPI | `abstract3d` | 0.3.2 |
-| PyPI | `abstractassistant` | 0.20.0 |
+| PyPI | `abstractassistant` | 0.21.0 |
 | PyPI | `abstractcamera` | 0.2.1 |
 | PyPI | `abstractavatar` | 0.2.0 |
 | PyPI | `abstractnote` | 0.3.1 |
 | npm app | `@abstractframework/flow` | 0.14.3 |
-| npm app | `@abstractframework/code` | 0.17.2 |
-| npm app | `@abstractframework/observer` | 0.14.1 |
+| npm app | `@abstractframework/code` | 0.18.1 |
+| npm app | `@abstractframework/observer` | 0.15.1 |
 | npm app | `@abstractframework/continuum` | 0.8.1 |
 | npm app | `@abstractframework/entity` | 0.12.2 |
 | npm app | `@abstractframework/note` | 0.3.1 |
-| npm app | `@abstractframework/assistant` | 0.3.0 |
+| npm app | `@abstractframework/assistant` | 0.4.0 |
 | npm library | `@abstractframework/app-server` | 0.1.13 |
-| npm library | `@abstractframework/ui-kit` | 0.9.31 |
-| npm library | `@abstractframework/panel-chat` | 0.9.16 |
+| npm library | `@abstractframework/ui-kit` | 0.9.34 |
+| npm library | `@abstractframework/panel-chat` | 0.9.19 |
 | npm library | `@abstractframework/monitor-active-memory` | 0.2.2 |
 | npm library | `@abstractframework/monitor-flow` | 0.1.10 |
 | npm library | `@abstractframework/monitor-gpu` | 0.1.10 |
 | npm library | `@abstractframework/monitor-memory` | 0.1.10 |
 | crates.io | `abstractgateway-console` | 0.18.1 |
 | crates.io | `abstractcore-console` | 0.8.1 |
-| crates.io | `abstractcode` | 0.16.0 |
+| crates.io | `abstractcode` | 0.17.0 |
 | crates.io | `abstracttui` | 0.10.0 |
 | crates.io | `abstractavatar` | 0.2.0 |
 | crates.io | `abstracttui-graph` | 0.9.0 |
