@@ -4,7 +4,7 @@ description: Install the pinned AbstractFramework profile, inspect its component
 license: MIT
 compatibility: Python 3.10–3.13. Apple local inference needs supported Apple Silicon/macOS; the GPU profile targets supported NVIDIA hosts. Browser apps need Node.js 18 or newer.
 metadata:
-  package-version: "0.17.0"
+  package-version: "0.17.1"
 ---
 
 # AbstractFramework
@@ -16,7 +16,7 @@ the owning component's documentation.
 
 ## Install and verify
 
-This guide describes AbstractFramework 0.17.0. Follow the installed version's documentation
+This guide describes AbstractFramework 0.17.1. Follow the installed version's documentation
 when it differs from this guide.
 
 Use a virtual environment. Select one of the three supported profiles:
@@ -88,8 +88,8 @@ to claim that a different set of versions is the pinned release.
 ## Component routes for this profile
 
 - [AbstractCore 2.43.2](https://raw.githubusercontent.com/lpalbou/AbstractCore/v2.43.2/skills/abstractcore/SKILL.md): providers, model discovery and inference.
-- [AbstractRuntime 0.26.0](https://raw.githubusercontent.com/lpalbou/AbstractRuntime/v0.26.0/skills/abstractruntime/SKILL.md): durable workflows, effects and replay.
-- [AbstractGateway 0.30.1](https://raw.githubusercontent.com/lpalbou/AbstractGateway/v0.30.1/skills/abstractgateway/SKILL.md): HTTP control plane, authentication, models and apps.
+- [AbstractRuntime 0.27.0](https://raw.githubusercontent.com/lpalbou/AbstractRuntime/v0.27.0/skills/abstractruntime/SKILL.md): durable workflows, effects and replay.
+- [AbstractGateway 0.30.2](https://raw.githubusercontent.com/lpalbou/AbstractGateway/v0.30.2/skills/abstractgateway/SKILL.md): HTTP control plane, authentication, models and apps.
 - [AbstractMemory 0.5.2](https://raw.githubusercontent.com/lpalbou/AbstractMemory/v0.5.2/skills/abstractmemory/SKILL.md): durable memory and the diary graph.
 - [AbstractAssistant 0.21.0](https://raw.githubusercontent.com/lpalbou/AbstractAssistant/v0.21.0/skills/abstractassistant/SKILL.md): desktop, browser and Apple clients.
 - [AbstractAgent 0.7.0](https://raw.githubusercontent.com/lpalbou/AbstractAgent/v0.7.0/README.md): agent patterns.

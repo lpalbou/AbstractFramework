@@ -141,10 +141,10 @@ repository, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## What's new
 
-The current release is **0.17.0**: in every chat, earlier errors are hidden behind one line you can open,
-two round buttons take you to the beginning or the latest message while you scroll, and a message that
-could not be sent stays in the conversation as "Not sent" with **Retry**.
-See the [changelog](CHANGELOG.md#0170---2026-12-14) for what changed in each release.
+The current release is **0.17.1**: the first page of AbstractCode after a gateway start or an update no
+longer waits for the gateway's one-time work (it is done at the gateway's start), the conversation list
+reads its counts instead of recounting them, and the gateway's log names every slow read.
+See the [changelog](CHANGELOG.md#0171---2026-12-14) for what changed in each release.
 
 ## For AI agents
 

@@ -145,10 +145,10 @@ repository, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## What's new
 
-The current release is **0.17.0**: in every chat, earlier errors are hidden behind one line you can open,
-two round buttons take you to the beginning or the latest message while you scroll, and a message that
-could not be sent stays in the conversation as "Not sent" with **Retry**.
-See the [changelog](CHANGELOG.md#0170---2026-12-14) for what changed in each release.
+The current release is **0.17.1**: the first page of AbstractCode after a gateway start or an update no
+longer waits for the gateway's one-time work (it is done at the gateway's start), the conversation list
+reads its counts instead of recounting them, and the gateway's log names every slow read.
+See the [changelog](CHANGELOG.md#0171---2026-12-14) for what changed in each release.
 
 ## For AI agents
 
@@ -355,7 +355,7 @@ Notes for LLMs working in this repo:
 - [abstractframework/__init__.py](abstractframework/__init__.py): `RELEASE_VERSIONS`, `NPM_RELEASE_VERSIONS`, `NPM_LIBRARY_RELEASE_VERSIONS`, `CRATE_RELEASE_VERSIONS`, `get_release_profile()`, `print_status()`.
 - [docs/installers/install-manifest.json](docs/installers/install-manifest.json): Generated install manifest, schema v2 (pins, profiles, npm apps, `bootstrap` gateway pin/scripts/flags, console-first `post_install`).
 - [scripts/install.sh](scripts/install.sh) / [scripts/install.ps1](scripts/install.ps1): The bootstrap installers.
-- AbstractFramework 0.17.0 pins 15 Python components with `==`, including AbstractGateway 0.30.1, AbstractCore 2.43.2, AbstractRuntime 0.26.0, AbstractMemory 0.5.2, AbstractAgent 0.7.0, AbstractSkill 0.3.13, AbstractVoice 0.21.1, AbstractVision 0.3.40, Assistant 0.21.0, Notes 0.3.1, Camera 0.2.1 and Avatar 0.2.0. See the [complete matrix](README.md#release-matrix-abstractframework-0150).
+- AbstractFramework 0.17.1 pins 15 Python components with `==`, including AbstractGateway 0.30.2, AbstractCore 2.43.2, AbstractRuntime 0.27.0, AbstractMemory 0.5.2, AbstractAgent 0.7.0, AbstractSkill 0.3.13, AbstractVoice 0.21.1, AbstractVision 0.3.40, Assistant 0.21.0, Notes 0.3.1, Camera 0.2.1 and Avatar 0.2.0. See the [complete matrix](README.md#release-matrix-abstractframework-0150).
 - Seven npm apps (the Assistant web app included; its manifest id is the gateway's `assistant-web`) and seven shared npm libraries are recorded separately; libraries are never launched. Seven crate versions are recorded, including both TUI extensions. Published terminal tools retain their own dependency lockfiles.
 - Profiles: light (remote-only), apple (`abstractframework[apple]`, macOS 14+ Apple Silicon), gpu (`abstractframework[gpu]`); Python 3.10-3.13 (F5-TTS voice cloning in apple/gpu needs 3.11+).
 
@@ -384,7 +384,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "abstractframework"
-version = "0.17.0"
+version = "0.17.1"
 description = "Unified installer and documentation hub for the AbstractFramework ecosystem"
 readme = "README.md"
 license = {text = "MIT"}
@@ -428,14 +428,14 @@ requires-python = ">=3.10"
 # - Keep the meta-package aligned with the real per-package profiles (especially `abstractgateway`).
 dependencies = [
     # Durable Gateway control plane (remote-light by default).
-    "abstractgateway==0.30.1",
+    "abstractgateway==0.30.2",
 
     # Workflow authoring UI is distributed through npm as @abstractframework/flow.
     "abstractassistant==0.21.0",
 
     # Pin the core Python stack for release determinism (also pulled transitively).
     "abstractcore==2.43.2",
-    "AbstractRuntime==0.26.0",
+    "AbstractRuntime==0.27.0",
     "abstractagent==0.7.0",
     "abstractskill==0.3.13",
     "AbstractMemory==0.5.2",
@@ -465,12 +465,12 @@ dependencies = [
 # the stack by selecting the hardware-local dependency aggregates (owned by Gateway),
 # then adds user-facing apps.
 apple = [
-    "abstractgateway[apple]==0.30.1",
+    "abstractgateway[apple]==0.30.2",
     "abstractassistant[apple]==0.21.0; platform_system == \"Darwin\"",
 ]
 
 gpu = [
-    "abstractgateway[gpu]==0.30.1",
+    "abstractgateway[gpu]==0.30.2",
     "abstractassistant[gpu]==0.21.0",
 ]
 
@@ -530,15 +530,15 @@ from typing import TYPE_CHECKING, Any
 if TYPE_CHECKING:
     from abstractcore import GenerateResponse as GenerateResponse, create_llm as create_llm
 
-__version__ = "0.17.0"
+__version__ = "0.17.1"
 __author__ = "Laurent-Philippe Albou"
 __license__ = "MIT"
 
 RELEASE_VERSIONS: dict[str, str] = {
     "abstractcore": "2.43.2",
-    "abstractruntime": "0.26.0",
+    "abstractruntime": "0.27.0",
     "abstractagent": "0.7.0",
-    "abstractgateway": "0.30.1",
+    "abstractgateway": "0.30.2",
     "abstractskill": "0.3.13",
     "abstractmemory": "0.5.2",
     "abstractsemantics": "0.0.5",
@@ -572,7 +572,7 @@ PACKAGE_DISTRIBUTIONS: dict[str, str] = {
 
 NPM_RELEASE_VERSIONS: dict[str, str] = {
     "@abstractframework/flow": "0.14.3",
-    "@abstractframework/code": "0.18.1",
+    "@abstractframework/code": "0.18.2",
     "@abstractframework/observer": "0.15.1",
     "@abstractframework/continuum": "0.8.1",
     "@abstractframework/entity": "0.12.2",
@@ -1534,7 +1534,7 @@ description: Install the pinned AbstractFramework profile, inspect its component
 license: MIT
 compatibility: Python 3.10–3.13. Apple local inference needs supported Apple Silicon/macOS; the GPU profile targets supported NVIDIA hosts. Browser apps need Node.js 18 or newer.
 metadata:
-  package-version: "0.17.0"
+  package-version: "0.17.1"
 ---
 
 # AbstractFramework
@@ -1546,7 +1546,7 @@ the owning component's documentation.
 
 ## Install and verify
 
-This guide describes AbstractFramework 0.17.0. Follow the installed version's documentation
+This guide describes AbstractFramework 0.17.1. Follow the installed version's documentation
 when it differs from this guide.
 
 Use a virtual environment. Select one of the three supported profiles:
@@ -1618,8 +1618,8 @@ to claim that a different set of versions is the pinned release.
 ## Component routes for this profile
 
 - [AbstractCore 2.43.2](https://raw.githubusercontent.com/lpalbou/AbstractCore/v2.43.2/skills/abstractcore/SKILL.md): providers, model discovery and inference.
-- [AbstractRuntime 0.26.0](https://raw.githubusercontent.com/lpalbou/AbstractRuntime/v0.26.0/skills/abstractruntime/SKILL.md): durable workflows, effects and replay.
-- [AbstractGateway 0.30.1](https://raw.githubusercontent.com/lpalbou/AbstractGateway/v0.30.1/skills/abstractgateway/SKILL.md): HTTP control plane, authentication, models and apps.
+- [AbstractRuntime 0.27.0](https://raw.githubusercontent.com/lpalbou/AbstractRuntime/v0.27.0/skills/abstractruntime/SKILL.md): durable workflows, effects and replay.
+- [AbstractGateway 0.30.2](https://raw.githubusercontent.com/lpalbou/AbstractGateway/v0.30.2/skills/abstractgateway/SKILL.md): HTTP control plane, authentication, models and apps.
 - [AbstractMemory 0.5.2](https://raw.githubusercontent.com/lpalbou/AbstractMemory/v0.5.2/skills/abstractmemory/SKILL.md): durable memory and the diary graph.
 - [AbstractAssistant 0.21.0](https://raw.githubusercontent.com/lpalbou/AbstractAssistant/v0.21.0/skills/abstractassistant/SKILL.md): desktop, browser and Apple clients.
 - [AbstractAgent 0.7.0](https://raw.githubusercontent.com/lpalbou/AbstractAgent/v0.7.0/README.md): agent patterns.
@@ -4266,7 +4266,7 @@ The one line runs one script,
    login** switch counts), a first install leaves it off.
 3. Installs [uv](https://docs.astral.sh/uv/) when it is missing, then Python 3.12 through uv.
 4. Installs the gateway as an isolated uv tool, pinned to this release:
-   `uv tool install --python 3.12 "abstractgateway[<profile>,tray]==0.30.1"`, from prebuilt wheels
+   `uv tool install --python 3.12 "abstractgateway[<profile>,tray]==0.30.2"`, from prebuilt wheels
    only (see [No compiler needed](#no-compiler-needed)), and checks that the command starts
    (reinstalling it in place when it does not). Every profile also gets local voice,
    `--with "abstractvoice[supertonic,stt]==0.21.1"` (the release's AbstractVoice): Supertonic
@@ -4679,7 +4679,7 @@ abstractgateway models download supertonic supertonic-3
 ```bash
 curl -LsSf https://astral.sh/uv/install.sh | sh             # Windows: irm https://astral.sh/uv/install.ps1 | iex
 uv python install 3.12
-uv tool install --python 3.12 "abstractgateway[tray]==0.30.1"    # [apple,tray] or [gpu,tray] for local engines
+uv tool install --python 3.12 "abstractgateway[tray]==0.30.2"    # [apple,tray] or [gpu,tray] for local engines
                        # (add --with and --overrides as shown by `install.sh --print` to avoid compiling)
 uv tool update-shell                                          # puts ~/.local/bin on PATH; open a new terminal
 abstractgateway service install --port 8080                   # or: abstractgateway serve
@@ -4822,9 +4822,9 @@ Python 3.11 to 3.13), but it gets PyPI's CPU-only PyTorch and no llama.cpp: use 
 installer, which adds PyTorch's CUDA build and llama.cpp's prebuilt GPU build
 ([GPU on Windows](#gpu-on-windows-nvidia)).
 
-`abstractframework` 0.17.0 pins the Python matrix listed in the
+`abstractframework` 0.17.1 pins the Python matrix listed in the
 [release matrix](../README.md#release-matrix-abstractframework-0144), including
-`abstractgateway==0.30.1`, `abstractcore==2.43.2`, `AbstractRuntime==0.26.0`, `AbstractMemory==0.5.2`,
+`abstractgateway==0.30.2`, `abstractcore==2.43.2`, `AbstractRuntime==0.27.0`, `AbstractMemory==0.5.2`,
 `abstractagent==0.7.0`, `abstractvoice==0.21.1`, `abstractvision==0.3.40`, `abstractassistant==0.21.0`,
 `abstractskill==0.3.13`, `abstractnote==0.3.1`, `abstractcamera==0.2.1` and `abstractavatar==0.2.0`. The `apple` and `gpu` extras
 select local-engine dependencies at the same component versions.
@@ -4913,14 +4913,14 @@ Then run `abstractframework doctor`.
 The browser apps and the Rust terminal tools are not Python packages, so no profile installs them.
 Run or install them next to the Python stack:
 
-| Tool | Command | Version in 0.17.0 |
+| Tool | Command | Version in 0.17.1 |
 |---|---|---|
-| Gateway web console | built into `abstractgateway`: open the link `abstractgateway serve` prints (`http://127.0.0.1:8080/console#claim=…`) | 0.30.1 |
+| Gateway web console | built into `abstractgateway`: open the link `abstractgateway serve` prints (`http://127.0.0.1:8080/console#claim=…`) | 0.30.2 |
 | Core web console | built into `abstractcore`: open the link `abstractcore serve` prints (`http://127.0.0.1:8000/console#claim=…`) | 2.43.2 |
 | Core terminal console | `cargo install abstractcore-console` (Rust 1.87+), then `abstractcore-console` (uses the `abstractcore` command). The installers do not build it: it is the console of a standalone `abstractcore serve`, and the gateway's terminal console already has its Models and Engines screens | 0.8.1 |
 | Gateway terminal console | built by the installer (`--no-console` skips it), or `cargo install abstractgateway-console` (Rust 1.87+); then `abstractgateway-console --gateway-url http://127.0.0.1:8080 --token <admin token>` | 0.18.1 |
 | Flow Editor | the console's **Apps** page (opens at `/apps/flow/`), or on its own: `npx @abstractframework/flow --gateway-url <url>` | 0.14.3 |
-| Code Web UI | the console's **Apps** page (`/apps/code/`), or `npx @abstractframework/code --gateway-url <url>` | 0.18.1 |
+| Code Web UI | the console's **Apps** page (`/apps/code/`), or `npx @abstractframework/code --gateway-url <url>` | 0.18.2 |
 | Observer | the console's **Apps** page (`/apps/observer/`), or `npx @abstractframework/observer --gateway-url <url>` | 0.15.1 |
 | Continuum console | the console's **Apps** page (`/apps/continuum/`), or `npx @abstractframework/continuum --gateway-url <url>` | 0.8.1 |
 | Entity manager | the console's **Apps** page (`/apps/entity/`), or `npx @abstractframework/entity --gateway-url <url>` | 0.12.2 |
@@ -4969,7 +4969,7 @@ docker run \
   -v "$PWD/runtime:/data" \
   -e ABSTRACTGATEWAY_DATA_DIR=/data \
   -e ABSTRACTGATEWAY_USER_AUTH=1 \
-  ghcr.io/lpalbou/abstractgateway:0.30.1
+  ghcr.io/lpalbou/abstractgateway:0.30.2
 ```
 
 This is the Light container: full framework capabilities through remote/endpoint inference, without
@@ -6591,7 +6591,7 @@ No.
 | Everything at compatible versions | `pip install abstractframework` |
 | A browser app | the gateway console's **Apps** page (served at `/apps/<app>/` on the gateway), or on its own: `npx @abstractframework/<flow\|code\|observer\|continuum\|entity\|note\|assistant> --gateway-url <url>` |
 | A terminal client | `cargo install abstractcode`, `cargo install abstractgateway-console` or `cargo install abstractcore-console` |
-| A container deployment | `ghcr.io/lpalbou/abstractgateway:0.30.1` |
+| A container deployment | `ghcr.io/lpalbou/abstractgateway:0.30.2` |
 
 See [Install AbstractFramework](install.md) for the Light / Apple / GPU chooser. Light is
 remote-first, not reduced-functionality: multimodal and embeddings still work through remote or
@@ -7338,7 +7338,7 @@ The response type returned by `llm.generate(...)`.
 
 ### `__version__`
 
-The meta-package version (`0.17.0` in this release).
+The meta-package version (`0.17.1` in this release).
 
 ### `RELEASE_VERSIONS`
 
@@ -7538,7 +7538,7 @@ discoverable without exposing raw keys:
 --- docs/versions.md ---
 # Versions in this release
 
-`abstractframework` 0.17.0 installs the packages below at exactly these versions. Use this page to
+`abstractframework` 0.17.1 installs the packages below at exactly these versions. Use this page to
 check what a release contains, or to match an app or terminal tool to the release you run.
 
 - To see what is installed on your machine, run `abstractframework doctor`
@@ -7553,9 +7553,9 @@ the dependency versions in their published lockfiles.
 | Registry | Package | Version |
 |---|---|---|
 | PyPI | `abstractcore` | 2.43.2 |
-| PyPI | `AbstractRuntime` | 0.26.0 |
+| PyPI | `AbstractRuntime` | 0.27.0 |
 | PyPI | `abstractagent` | 0.7.0 |
-| PyPI | `abstractgateway` | 0.30.1 |
+| PyPI | `abstractgateway` | 0.30.2 |
 | PyPI | `abstractskill` | 0.3.13 |
 | PyPI | `AbstractMemory` | 0.5.2 |
 | PyPI | `abstractsemantics` | 0.0.5 |
@@ -7568,7 +7568,7 @@ the dependency versions in their published lockfiles.
 | PyPI | `abstractavatar` | 0.2.0 |
 | PyPI | `abstractnote` | 0.3.1 |
 | npm app | `@abstractframework/flow` | 0.14.3 |
-| npm app | `@abstractframework/code` | 0.18.1 |
+| npm app | `@abstractframework/code` | 0.18.2 |
 | npm app | `@abstractframework/observer` | 0.15.1 |
 | npm app | `@abstractframework/continuum` | 0.8.1 |
 | npm app | `@abstractframework/entity` | 0.12.2 |

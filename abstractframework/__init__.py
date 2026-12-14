@@ -17,15 +17,15 @@ from typing import TYPE_CHECKING, Any
 if TYPE_CHECKING:
     from abstractcore import GenerateResponse as GenerateResponse, create_llm as create_llm
 
-__version__ = "0.17.0"
+__version__ = "0.17.1"
 __author__ = "Laurent-Philippe Albou"
 __license__ = "MIT"
 
 RELEASE_VERSIONS: dict[str, str] = {
     "abstractcore": "2.43.2",
-    "abstractruntime": "0.26.0",
+    "abstractruntime": "0.27.0",
     "abstractagent": "0.7.0",
-    "abstractgateway": "0.30.1",
+    "abstractgateway": "0.30.2",
     "abstractskill": "0.3.13",
     "abstractmemory": "0.5.2",
     "abstractsemantics": "0.0.5",
@@ -59,7 +59,7 @@ PACKAGE_DISTRIBUTIONS: dict[str, str] = {
 
 NPM_RELEASE_VERSIONS: dict[str, str] = {
     "@abstractframework/flow": "0.14.3",
-    "@abstractframework/code": "0.18.1",
+    "@abstractframework/code": "0.18.2",
     "@abstractframework/observer": "0.15.1",
     "@abstractframework/continuum": "0.8.1",
     "@abstractframework/entity": "0.12.2",
