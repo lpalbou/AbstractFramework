@@ -4,6 +4,32 @@ All notable changes to AbstractFramework will be documented in this file.
 
 ## [Unreleased]
 
+## [0.17.0] - 2026-12-14
+
+Pins **AbstractGateway 0.30.1**, **AbstractAssistant 0.21.0**, **AbstractCode web 0.18.1** and its terminal client
+**0.17.0**, **AbstractObserver 0.15.1**, **AbstractAssistant web 0.4.0** and the shared UI libraries
+**ui-kit 0.9.34** and **panel-chat 0.9.19**; every other component keeps its 0.16.0 version. The one-line
+installer and the gateway's **Update** install this set.
+
+### Changed
+
+- **Earlier errors are hidden in every chat, behind one line.** In AbstractCode, AbstractObserver and the
+  Assistant web app, an error that is no longer the latest thing (on an automation's page, its earlier failed
+  runs with their tasks) folds into one line at the top of the thread, "28 failed runs hidden, 6 new · Show".
+  **Show** brings them back, **Hide** folds them again; the newest run always shows. The choice is remembered per
+  account in the browser, hidden until you choose.
+- **Go to the beginning or the latest message while you scroll.** Every chat shows two round buttons at the
+  bottom right for a moment after a scroll, in a place that covers no text: the three web apps, the gateway
+  console's Sandbox chat and the desktop Assistant (its conversation and an automation's runs). In the terminal
+  client, **Home** and **End** do the same when the message box is empty.
+- **A message that could not be sent stays in the conversation, with Retry.** It is shown as your message marked
+  "Not sent" with the reason; **Retry** sends the same message once more, **Edit** puts it back in the message
+  box, **Delete** removes it. It is still there after you open another conversation or an automation and come
+  back. The gateway console's Sandbox chat does the same.
+- **An automation reads the same in the three web apps**, and its runs keep most of the page: on a short window
+  or a phone held sideways the header is one row with **Controls** and the message box is one line.
+
+
 ## [0.16.0] - 2026-12-13
 
 Pins **AbstractGateway 0.30.0**, **AbstractCore 2.43.2**, **AbstractRuntime 0.26.0**, **AbstractVision 0.3.40**,

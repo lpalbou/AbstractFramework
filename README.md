@@ -141,9 +141,10 @@ repository, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## What's new
 
-The current release is **0.16.0**: a page with many automations loads in a fraction of a second, the apps
-wait until they are ready after an update, and the gateway starts answering sooner after a restart.
-See the [changelog](CHANGELOG.md#0160---2026-12-13) for what changed in each release.
+The current release is **0.17.0**: in every chat, earlier errors are hidden behind one line you can open,
+two round buttons take you to the beginning or the latest message while you scroll, and a message that
+could not be sent stays in the conversation as "Not sent" with **Retry**.
+See the [changelog](CHANGELOG.md#0170---2026-12-14) for what changed in each release.
 
 ## For AI agents
 
