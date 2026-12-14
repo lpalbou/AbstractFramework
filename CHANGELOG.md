@@ -4,6 +4,27 @@ All notable changes to AbstractFramework will be documented in this file.
 
 ## [Unreleased]
 
+## [0.17.1] - 2026-12-14
+
+Pins **AbstractGateway 0.30.2**, **AbstractRuntime 0.27.0** and **AbstractCode web 0.18.2**; every other component
+keeps its 0.17.0 version. The one-line installer and the gateway's **Update** install this set.
+
+### Fixed
+
+- **The first page after a gateway start or an update no longer waits for the gateway's one-time work.** The
+  reads AbstractCode makes before its first message (workflows, tools, capabilities, policy, defaults) paid, on
+  their first call, the loading of AbstractCore's tool plugins, the capability registry, the configuration manager
+  and package metadata (1 to 3 s each on the measuring machine), and three of them ran whole on the gateway's
+  event loop, so every other request waited for them. The gateway now does that work at its start and answers
+  those reads from worker threads (AbstractGateway 0.30.2). Measured on test data: the seven reads of a first page
+  in about 0.4 s, 0.4 to 0.5 s through the gateway's app proxy with every request of the page sent at once.
+- **The conversation list reads each conversation's counts instead of recounting them** after every restart
+  (AbstractRuntime 0.27.0 keeps them beside each history file; AbstractGateway 0.30.2 prepares them at start, in
+  a separate low-priority process).
+- **A slow read is named in the gateway's log at every log level**, with the time; the waiting window in
+  AbstractCode names the reads still unanswered once a wait is long (AbstractCode web 0.18.2).
+
+
 ## [0.17.0] - 2026-12-14
 
 Pins **AbstractGateway 0.30.1**, **AbstractAssistant 0.21.0**, **AbstractCode web 0.18.1** and its terminal client

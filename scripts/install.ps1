@@ -95,13 +95,13 @@ param(
 # docs/installers/install-manifest.json (scripts/tests/test_inventory.sh fails on
 # drift); a manifest next to this script wins at runtime.
 # ---------------------------------------------------------------------------
-$AfGatewayPinDefault = '0.30.1'
+$AfGatewayPinDefault = '0.30.2'
 # The AbstractFramework release these pins are, and its other Python packages in the gateway's
 # environment, exact: passed to uv as constraints (same as install.sh; test_inventory.sh checks).
-$AfFrameworkVersion = '0.17.0'
-$AfPyMatrix = @('abstractcore==2.43.2', 'AbstractRuntime==0.26.0', 'abstractagent==0.7.0', 'abstractskill==0.3.13', 'AbstractMemory==0.5.2', 'abstractsemantics==0.0.5', 'abstractvoice==0.21.1', 'abstractvision==0.3.40', 'abstractmusic==0.3.0', 'abstract3d==0.3.2', 'abstractcamera==0.2.1', 'abstractavatar==0.2.0', 'abstractnote==0.3.1')
+$AfFrameworkVersion = '0.17.1'
+$AfPyMatrix = @('abstractcore==2.43.2', 'AbstractRuntime==0.27.0', 'abstractagent==0.7.0', 'abstractskill==0.3.13', 'AbstractMemory==0.5.2', 'abstractsemantics==0.0.5', 'abstractvoice==0.21.1', 'abstractvision==0.3.40', 'abstractmusic==0.3.0', 'abstract3d==0.3.2', 'abstractcamera==0.2.1', 'abstractavatar==0.2.0', 'abstractnote==0.3.1')
 $AfPython = '3.12'
-$AfNpmApps = @('@abstractframework/flow@0.14.3', '@abstractframework/code@0.18.1', '@abstractframework/observer@0.15.1', '@abstractframework/continuum@0.8.1', '@abstractframework/entity@0.12.2', '@abstractframework/note@0.3.1', '@abstractframework/assistant@0.4.0')
+$AfNpmApps = @('@abstractframework/flow@0.14.3', '@abstractframework/code@0.18.2', '@abstractframework/observer@0.15.1', '@abstractframework/continuum@0.8.1', '@abstractframework/entity@0.12.2', '@abstractframework/note@0.3.1', '@abstractframework/assistant@0.4.0')
 $AfCrateConsole = 'abstractgateway-console@0.18.1'
 $AfCrateCodeCli = 'abstractcode@0.17.0'
 # Where the terminal console and AbstractCode's terminal client go (cargo --root), like install.sh:

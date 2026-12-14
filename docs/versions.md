@@ -1,6 +1,6 @@
 # Versions in this release
 
-`abstractframework` 0.17.0 installs the packages below at exactly these versions. Use this page to
+`abstractframework` 0.17.1 installs the packages below at exactly these versions. Use this page to
 check what a release contains, or to match an app or terminal tool to the release you run.
 
 - To see what is installed on your machine, run `abstractframework doctor`
@@ -15,9 +15,9 @@ the dependency versions in their published lockfiles.
 | Registry | Package | Version |
 |---|---|---|
 | PyPI | `abstractcore` | 2.43.2 |
-| PyPI | `AbstractRuntime` | 0.26.0 |
+| PyPI | `AbstractRuntime` | 0.27.0 |
 | PyPI | `abstractagent` | 0.7.0 |
-| PyPI | `abstractgateway` | 0.30.1 |
+| PyPI | `abstractgateway` | 0.30.2 |
 | PyPI | `abstractskill` | 0.3.13 |
 | PyPI | `AbstractMemory` | 0.5.2 |
 | PyPI | `abstractsemantics` | 0.0.5 |
@@ -30,7 +30,7 @@ the dependency versions in their published lockfiles.
 | PyPI | `abstractavatar` | 0.2.0 |
 | PyPI | `abstractnote` | 0.3.1 |
 | npm app | `@abstractframework/flow` | 0.14.3 |
-| npm app | `@abstractframework/code` | 0.18.1 |
+| npm app | `@abstractframework/code` | 0.18.2 |
 | npm app | `@abstractframework/observer` | 0.15.1 |
 | npm app | `@abstractframework/continuum` | 0.8.1 |
 | npm app | `@abstractframework/entity` | 0.12.2 |
