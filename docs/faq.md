@@ -28,13 +28,13 @@ No.
 
 | Goal | Install |
 |---|---|
-| A running gateway + web console, no Python setup | the installer (a Mac package, or one line) in [Install](install.md) |
+| A running gateway + web console, no Python setup | the one-line installer in [Install](install.md) |
 | Smallest useful (LLM SDK only) | `pip install abstractcore` (every remote provider); `abstractcore[apple]` or `abstractcore[gpu]` add the local engines |
 | Gateway-first deployment | `pip install abstractgateway` |
 | Everything at compatible versions | `pip install abstractframework` |
 | A browser app | the gateway console's **Apps** page (served at `/apps/<app>/` on the gateway), or on its own: `npx @abstractframework/<flow\|code\|observer\|continuum\|entity\|note\|assistant> --gateway-url <url>` |
 | A terminal client | `cargo install abstractcode`, `cargo install abstractgateway-console` or `cargo install abstractcore-console` |
-| A container deployment | `ghcr.io/lpalbou/abstractgateway:0.26.0` |
+| A container deployment | `ghcr.io/lpalbou/abstractgateway:0.30.2` |
 
 See [Install AbstractFramework](install.md) for the Light / Apple / GPU chooser. Light is
 remote-first, not reduced-functionality: multimodal and embeddings still work through remote or
@@ -276,13 +276,6 @@ If you care about auditability and long-lived workflows, back up the gateway dat
 ---
 
 ## Installing with the one-line script
-
-### Why does macOS ask me to allow the installer?
-
-`AbstractFramework-Installer.pkg` is not signed with an Apple Developer ID, so macOS blocks the
-first double-click. Open **System Settings > Privacy & Security** and click **Open Anyway** next to
-the installer's name, once per download. The one-line install in Terminal does not show this
-step. See [Install on a Mac](install.md#install-on-a-mac).
 
 ### Can other devices on my network use the gateway?
 

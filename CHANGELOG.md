@@ -4,6 +4,105 @@ All notable changes to AbstractFramework will be documented in this file.
 
 ## [Unreleased]
 
+## [0.17.1] - 2026-12-14
+
+Pins **AbstractGateway 0.30.2**, **AbstractRuntime 0.27.0** and **AbstractCode web 0.18.2**; every other component
+keeps its 0.17.0 version. The one-line installer and the gateway's **Update** install this set.
+
+### Fixed
+
+- **The first page after a gateway start or an update no longer waits for the gateway's one-time work.** The
+  reads AbstractCode makes before its first message (workflows, tools, capabilities, policy, defaults) paid, on
+  their first call, the loading of AbstractCore's tool plugins, the capability registry, the configuration manager
+  and package metadata (1 to 3 s each on the measuring machine), and three of them ran whole on the gateway's
+  event loop, so every other request waited for them. The gateway now does that work at its start and answers
+  those reads from worker threads (AbstractGateway 0.30.2). Measured on test data: the seven reads of a first page
+  in about 0.4 s, 0.4 to 0.5 s through the gateway's app proxy with every request of the page sent at once.
+- **The conversation list reads each conversation's counts instead of recounting them** after every restart
+  (AbstractRuntime 0.27.0 keeps them beside each history file; AbstractGateway 0.30.2 prepares them at start, in
+  a separate low-priority process).
+- **A slow read is named in the gateway's log at every log level**, with the time; the waiting window in
+  AbstractCode names the reads still unanswered once a wait is long (AbstractCode web 0.18.2).
+
+
+## [0.17.0] - 2026-12-14
+
+Pins **AbstractGateway 0.30.1**, **AbstractAssistant 0.21.0**, **AbstractCode web 0.18.1** and its terminal client
+**0.17.0**, **AbstractObserver 0.15.1**, **AbstractAssistant web 0.4.0** and the shared UI libraries
+**ui-kit 0.9.34** and **panel-chat 0.9.19**; every other component keeps its 0.16.0 version. The one-line
+installer and the gateway's **Update** install this set.
+
+### Changed
+
+- **Earlier errors are hidden in every chat, behind one line.** In AbstractCode, AbstractObserver and the
+  Assistant web app, an error that is no longer the latest thing (on an automation's page, its earlier failed
+  runs with their tasks) folds into one line at the top of the thread, "28 failed runs hidden, 6 new · Show".
+  **Show** brings them back, **Hide** folds them again; the newest run always shows. The choice is remembered per
+  account in the browser, hidden until you choose.
+- **Go to the beginning or the latest message while you scroll.** Every chat shows two round buttons at the
+  bottom right for a moment after a scroll, in a place that covers no text: the three web apps, the gateway
+  console's Sandbox chat and the desktop Assistant (its conversation and an automation's runs). In the terminal
+  client, **Home** and **End** do the same when the message box is empty.
+- **A message that could not be sent stays in the conversation, with Retry.** It is shown as your message marked
+  "Not sent" with the reason; **Retry** sends the same message once more, **Edit** puts it back in the message
+  box, **Delete** removes it. It is still there after you open another conversation or an automation and come
+  back. The gateway console's Sandbox chat does the same.
+- **An automation reads the same in the three web apps**, and its runs keep most of the page: on a short window
+  or a phone held sideways the header is one row with **Controls** and the message box is one line.
+
+
+## [0.16.0] - 2026-12-13
+
+Pins **AbstractGateway 0.30.0**, **AbstractCore 2.43.2**, **AbstractRuntime 0.26.0**, **AbstractVision 0.3.40**,
+**AbstractMusic 0.3.0**, **AbstractCode web 0.17.2**, **AbstractFlow 0.14.3**, **AbstractObserver 0.14.1** and the
+shared UI libraries **ui-kit 0.9.31** and **panel-chat 0.9.16**; every other component keeps its 0.15.0 version.
+The one-line installer and the gateway's **Update** install this set.
+
+### Changed
+
+- **A page with many automations loads in a fraction of a second.** With about 120 automations of 100 to 200 runs
+  each, AbstractCode took 14 to 28 s to load, even on a reload: the conversation list walked every automation
+  run, the start reads queued behind it, and the automations list opened every automation's record. Measured on
+  data of that shape: a reload takes 0.2 to 0.3 s for the whole page, the first load after a gateway restart
+  about 3 s, and recording an event under a millisecond instead of 23 ms (AbstractGateway 0.29.0 and 0.30.0,
+  AbstractRuntime 0.25.0 and 0.26.0, AbstractCode web 0.17.1 and 0.17.2).
+- **The gateway answers lists from its run index** (`serve --run-index trusted` is the default). A run file changed
+  outside the gateway (a hand edit, a restore into a running data folder) can show old values in a list for up
+  to a minute (ten at most); opening the run always reads its file, and no run is lost.
+  `serve --run-index verify` keeps the previous behaviour.
+- **The gateway starts answering sooner after a restart** (AbstractGateway 0.28.0, AbstractCore 2.43.2,
+  AbstractRuntime 0.24.1): workflow files that compiled before a restart are not compiled again until
+  something uses them, and importing the tools no longer imports pandas. The first restart after an update
+  compiles every workflow file once.
+- **AbstractCode waits until it is ready** (web 0.17.0): after an update or a sign-in, a window with a spinning
+  ring says what it is reading from the gateway, and a message is no longer refused with "Choose a workflow
+  first." The sidebar's Conversations and Automations headers are a band again (web 0.17.1).
+- **Music generation reaches every backend and model the installed plugins declare**, with their download state,
+  in the gateway, the Flow editor's Generate Music node and AbstractMusic 0.3.0 (AbstractGateway 0.27.0,
+  AbstractCore 2.43.0, AbstractRuntime 0.23.0 and 0.24.0, AbstractFlow 0.14.3). AbstractVision 0.3.40 adds FLUX.3
+  Image Klein.
+- **An admin can update the installed browser apps from any computer** (AbstractGateway 0.27.1).
+- **The one-line install is the documented way to install.** The unsigned Mac package is no longer offered in
+  the documentation.
+- In the gateway's automations list, a row's `last_occurrence.notify` carries the title only; occurrence pages
+  still serve the body (AbstractGateway 0.30.0).
+
+### Added
+
+- `GET /api/gateway/me/waits`: the questions and approvals waiting for the signed-in person, in one read
+  (AbstractGateway 0.30.0). `GET /api/gateway/me` says whether the person's runtime is ready (0.28.0).
+
+### Fixed
+
+- A run folder that was copied, restored or moved is read again once, not at every start (AbstractRuntime
+  0.24.1); a listing never waits 300 s behind a run-store scan that ended without an index (0.24.2).
+- A bearer token's first check no longer stops the gateway for everyone else (AbstractGateway 0.28.0).
+
+### Upgrading
+
+- Run the one-line install again, or press **Update** in the gateway console. In split mode, restart the runner
+  and the API process together.
+
 ## [0.15.0] - 2026-11-29
 
 Pins **AbstractGateway 0.26.0**, **AbstractCore 2.41.0**, **AbstractRuntime 0.22.1**, **AbstractAgent 0.7.0**,

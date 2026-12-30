@@ -30,16 +30,6 @@ Logs:
 
 ## Installing
 
-### macOS will not open `AbstractFramework-Installer.pkg`
-
-- **Cause**: the package is not signed with an Apple Developer ID, so Gatekeeper blocks the first
-  double-click of a downloaded copy.
-- **Fix**: close the warning, open **System Settings > Privacy & Security**, click **Open Anyway**
-  next to the installer's name, and confirm. The **Open Anyway** button appears after you have
-  tried to open the file once.
-- **Alternative**: paste the one-line install in Terminal; it is not subject to this step.
-- **Verify**: the macOS Installer opens and then a Terminal window shows the install steps.
-
 ### The installer stopped with a message
 
 Every stop names its cause and the next step. The full list of messages and what to do is the
@@ -63,7 +53,7 @@ run the installer again: it continues where it stopped.
 
 - **Cause**: something tried to compile a package. The installer itself uses prebuilt wheels only.
 - **Fix**: cancel the prompt, fetch the script again with the one-liner in
-  [Install](install.md#or-paste-one-line-in-terminal), and re-run it.
+  [Install](install.md#install-on-macos-or-linux), and re-run it.
 - You need a compiler only for `--full` ([Compiled extras](install.md#compiled-extras)) or for a
   plain `pip install` of the `apple` / `gpu` profiles.
 

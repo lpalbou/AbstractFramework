@@ -50,11 +50,11 @@ disagree.
 
 ## Release assets
 
-The bootstrap installs PyPI and npm packages and vendor installers. Each GitHub release of this
-repository carries `AbstractFramework-Installer.pkg`, built from the release tag by
-`scripts/lib/build_macos_installer.sh --version <version>` so the embedded `install.sh` carries
-that release's gateway pin; `releases/latest/download/AbstractFramework-Installer.pkg` serves the
-newest one. The package is unsigned unless the build is given a Developer ID
-(`AF_PKG_SIGN_IDENTITY`, `AF_NOTARY_PROFILE`). Native apps that need signing (the
+The bootstrap installs PyPI and npm packages and vendor installers. The published install is the
+one-line script (`install.sh`, `install.ps1`); no installer file is attached to a release.
+`scripts/lib/build_macos_installer.sh --version <version>` can build a double-click macOS package
+(`AbstractFramework-Installer.pkg`) around the same `install.sh`; it is not published while it
+cannot be signed and notarized with an Apple Developer ID (`AF_PKG_SIGN_IDENTITY`,
+`AF_NOTARY_PROFILE`), because macOS blocks an unsigned package. Native apps that need signing (the
 AbstractAssistant `.app`) publish their artifacts on their own release pages; see
 [security-and-os-blocks.md](security-and-os-blocks.md#where-code-signing-still-applies).

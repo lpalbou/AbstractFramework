@@ -6,10 +6,6 @@ This guide helps you build a correct mental model quickly, then run something en
 
 ## Install
 
-- **Mac, no Terminal:** download and double-click
-  [AbstractFramework-Installer.pkg](https://github.com/lpalbou/AbstractFramework/releases/latest/download/AbstractFramework-Installer.pkg).
-  The first time, allow it with **Open Anyway** in **System Settings > Privacy & Security**: the
-  package is not signed with an Apple Developer ID (see [Install](install.md#install-on-a-mac)).
 - **macOS / Linux, one line** in Terminal:
 
   ```bash
