@@ -40,6 +40,12 @@ For every package in this workspace:
    settings) and honoring a third party's documented variables (`OPENAI_API_KEY`,
    `ANTHROPIC_API_KEY` — credentials anyway) stays allowed. This ADR governs the knobs we
    invent, not the platform's.
+   Also out of scope (operator ruling, 2026-12-30): a per-invocation developer test toggle with
+   no persistent value (`UPDATE_GOLDENS=1 cargo test`-style), where the test runner accepts no
+   custom flags — it configures one developer test run, never the shipped product. A
+   settings-like test gate (a path, a URL, a binary pick) is NOT exempt: test harnesses and
+   scripts otherwise follow this ADR (operator ruling, 2026-11-01), via a flag, a committed
+   config value, or an xtask-style runner.
 3. **A server's runtime-adjustable settings live in its settings surface.** When the
    application has a console or settings page, the tunable is editable there too, and the live
    value is readable there.
@@ -62,8 +68,8 @@ For every package in this workspace:
 - Code review refuses new `os.environ` / `std::env` / `process.env` reads whose name is not a
   credential, and refuses proposals that describe a tunable as an environment variable.
 - `grep -rn "getenv\|os.environ\|std::env::var\|process.env"` over a package, minus credential
-  names and the platform variables named out of scope above, is the audit; anything left is
-  listed as debt in that package's backlog.
+  names and the out-of-scope reads named above (platform variables, per-invocation test
+  toggles), is the audit; anything left is listed as debt in that package's backlog.
 - Release audits (the per-seat release reports) flag remaining env knobs in the packages they
   cover.
 
