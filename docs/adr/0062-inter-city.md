@@ -76,8 +76,12 @@ sprawl.
 - A breached home door also exposes every outstanding guest grant it holds
   into neighbor cities, until expiry or revocation. Visited cities key
   guest admission rows by ORIGIN CITY, so containment is one act: revoke
-  all guests from city X. Red vector: after origin-keyed revocation, a
-  previously-valid held guest token is refused.
+  all guests from city X. Revocation is a TYPED TOMBSTONE act — served
+  through the feed, never physical deletion (0060: flags, never deletes) —
+  so feed cursors survive a revocation sweep and the record keeps who was
+  admitted and who revoked them. Red vector: after origin-keyed
+  revocation, a previously-valid held guest token is refused while the
+  tombstoned rows remain readable.
 - Drawn and reasoned as ONE GATE per city (office's round-4 simplification):
   the gateway process IS the gate structure; inter-city spaces render as
   bays of that one gate rather than scattered piers; ribbons arc
