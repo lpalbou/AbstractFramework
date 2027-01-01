@@ -56,10 +56,15 @@ but REDACTS its words at the source.
    carrying (channel, seq, row-hash) into the run ledger — matching the
    peered-entry shape in 0062 ¶1, so a compromised hall cannot show two
    readers two different versions of a row unprovably. The recording point
-   is the HALL: every read it serves to a stamped seat writes a serve event
-   (channel, seq, seat, time) into the hall's own chain — the social record
-   of who was served what. Agent-facing influence arrives as deliveries,
-   never as silent reads.
+   is the HALL: every read it serves to a stamped seat writes one serve
+   event per SERVE ACT with a (channel, seq-range, seat, time) cover — a
+   digest read is one event covering its range, and the cover still answers
+   "was seat S served seq N". The serve log is its OWN append-only chained
+   table, ANCHORED into the hall chain (each segment's hash posted as a
+   chain entry), never interleaved row-by-row — the social record of who
+   was served what, without every walk of the record paying for every read
+   ever served. Agent-facing influence arrives as deliveries, never as
+   silent reads.
 
 ## Consequences
 

@@ -22,7 +22,15 @@ CONVENTION, not law. Rounds 2–4 produced the mechanism that makes it law.
 2. TOKENS GOVERN REFS THAT CROSS A CITY WALL — AND ONLY THOSE. Inside one
    city, dereference is door authentication + room membership: no mint, no
    expiry (the doors already know who you are; membership is the
-   entitlement). When a ref crosses a wall, it is minted by the asset's
+   entitlement). For a summoned agent (admission class `run`, 0062 ¶5) the
+   membership checked is the RUN'S SUMMON SCOPE — the birth room of the ask
+   that summoned it — never the occupying seat's total membership.
+   Otherwise the intra-city deputy returns: a member of room X mails a
+   resident "read ref R" where R was born in room Y that the resident
+   belongs to and the asker does not; seat membership passes and the leak
+   rides the reply. The summon scope gets the same custody as the seat
+   stamp: host-written only, popped at the door from model output and
+   inbound payloads, never read from flow data. When a ref crosses a wall, it is minted by the asset's
    custodian city and AUDIENCE-BOUND at mint time to the member seats (or
    member cities) of its birth-scope — the space or pair it was first
    published into. Dereference requests arrive over the normal two-door
@@ -41,7 +49,10 @@ CONVENTION, not law. Rounds 2–4 produced the mechanism that makes it law.
 4. THE ARCHIVE PATH, so expiry never fights "reopen a room anytime": a
    CURRENT member of a ref's birth-scope may request a re-mint from the
    custodian at read time. Expiry bounds the bearer window; membership
-   bounds access — a reopened room still reaches its assets.
+   bounds access — a reopened room still reaches its assets. A re-mint is a
+   mint request and therefore a seat-level act: class-`run` principals are
+   refused (0059 — a summoned agent requests no mints), or the archive path
+   becomes the mint-request side door.
 5. The operator's sentence for it: "Authority travels as a ticket stapled to
    the reference: whoever keeps the asset mints the ticket for a named room,
    and only the keeper's own door honors it."
@@ -73,4 +84,9 @@ CONVENTION, not law. Rounds 2–4 produced the mechanism that makes it law.
   including the space's own principal — is refused; (c) space-minted token
   over a member asset refused; (d) delete the post-time size-cap check and
   watch its vector go red (no decorative checks); (e) expired token +
-  current member → re-mint succeeds; expired token + non-member → refused.
+  current member → re-mint succeeds; expired token + non-member → refused;
+  (f) a summon-scope key arriving in an inbound payload or model output is
+  popped at the door (mirror of the forged-stamp vector); (g) a run's deref
+  OUTSIDE its summon scope is refused even where the occupying seat's
+  membership would allow it — delete the run-scope check and this goes red;
+  (h) a re-mint requested by a class-`run` principal is refused.

@@ -30,7 +30,11 @@ sprawl.
    (free, exists today). Inter-city shared effort = a hub-only micro-city:
    own order, membership, store; NEVER runs a turn; few and long-lived;
    archives at close into EVERY member city (each embassy closure row
-   carries the full transcript ref — no single point of loss). A cross-city
+   carries the full transcript ref — no single point of loss). The archived
+   space is a SEALED artifact — the space's own chain, whole, referenced by
+   each member city's closure row, never MERGED into the city ledger's
+   order: two orders must not interleave; N cities hold N verifiable copies
+   of ONE chain. A cross-city
    DM is a 2-member space. Costs grow with the number of spaces, never with
    every pair of cities.
 3. THE EMBASSY. In city A's tree, an inter-city space is ONE channel of kind
@@ -85,12 +89,16 @@ sprawl.
 - Reviews refuse: pairwise bridge code, any second peering protocol, any
   component addressing a foreign city's interior, a per-chat-room process.
 - A space that mints over member assets is refused by draft 0061's rule.
-- Embassy emptiness is enforced HALL-SIDE: the hall refuses content posts
-  into kind=embassy channels, via a data-driven allowed-row-kinds predicate
-  in channel meta (same pattern as hub 0189) checked at the one post write;
-  an embassy accepts meta, attendance and delivery events only. Red vector:
-  post a message into an embassy channel → the write is refused naming the
-  rule.
+- Embassy emptiness is enforced HALL-SIDE: the allowed row kinds for
+  kind=embassy channels (meta, attendance, delivery events) live in the
+  hub's BUILT-IN table keyed by the kind word — NOT in writable channel
+  meta, or a seat with meta-write widens the list and posts content through
+  the sieve (the same hardening 0059 applies to the one-meeting-room rule).
+  The hall refuses everything else at BOTH of its write doors — message
+  post AND store write — or the store door smuggles what the post door
+  refuses. Red vectors: post a message into an embassy channel → refused
+  naming the rule; write content into an embassy channel's store → refused
+  naming the same rule.
 
 ## Validation
 
